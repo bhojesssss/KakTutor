@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Panduan Pengguna KakTutor</title>
+<!--
+    Sumber User Manual KakTutor.
+    Cetak ulang: buka file ini di Google Chrome → Ctrl+P → Tujuan "Simpan sebagai PDF",
+    Margin "Default", centang "Grafis latar belakang", hilangkan centang "Header dan footer".
+    Screenshot ada di folder img/.
+-->
+<link rel="stylesheet" href="../../public/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url("../../public/vendor/fonts/plus-jakarta-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url("../../public/vendor/fonts/plus-jakarta-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url("../../public/vendor/fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url("../../public/vendor/fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url("../../public/vendor/fonts/plus-jakarta-sans-latin-800-normal.woff2") format("woff2"); }
+
+:root {
+    --primary: #0f766e;
+    --primary-dark: #0b5650;
+    --primary-soft: #e7f3f1;
+    --ink: #17212b;
+    --muted: #5a6775;
+    --line: #dfe5ea;
+    --bg: #f5f7f8;
+    --warn: #92400e;
+    --warn-soft: #fff6e5;
+    --info-soft: #eaf3fb;
+    --info: #1e4e79;
+}
+
+@page {
+    size: A4;
+    margin: 17mm 17mm 19mm 17mm;
+    @bottom-left { content: "Panduan Pengguna KakTutor · Versi 1.0"; font-family: "Plus Jakarta Sans"; font-size: 7.5pt; color: #8b97a3; }
+    @bottom-right { content: "Halaman " counter(page) " dari " counter(pages); font-family: "Plus Jakarta Sans"; font-size: 7.5pt; color: #8b97a3; }
+}
+@page cover {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+}
+
+* { box-sizing: border-box; }
+html { font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif; font-size: 9.5pt; line-height: 1.58; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; counter-reset: fig; }
+@media screen { body { max-width: 186mm; margin: 0 auto; padding: 8mm 0; } .cover { margin-bottom: 10mm; } }
+
+p { margin: 0 0 .7em; }
+a { color: var(--primary); text-decoration: none; }
+strong, b { font-weight: 700; }
+code, .kbd { font-family: "Cascadia Mono", Consolas, monospace; font-size: .88em; background: #eef2f4; border-radius: 4px; padding: .05em .35em; }
+.ui { font-weight: 700; color: var(--primary-dark); }
+
+/* ---------- Sampul ---------- */
+.cover { page: cover; width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--bg); break-after: page; }
+.cover-top { background: var(--primary); color: #fff; padding: 22mm 20mm 64mm; position: relative; }
+.cover-top::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.2px); background-size: 7mm 7mm; }
+.cover-top > * { position: relative; z-index: 1; }
+.brand { display: flex; align-items: center; gap: 3mm; font-weight: 800; font-size: 15pt; letter-spacing: -.01em; }
+.brand-mark { width: 11mm; height: 11mm; border-radius: 3mm; background: #fff; color: var(--primary); display: grid; place-items: center; font-size: 14pt; }
+.cover .eyebrow { margin: 16mm 0 3mm; text-transform: uppercase; letter-spacing: .14em; font-size: 8.5pt; font-weight: 700; opacity: .85; }
+.cover h1 { font-size: 27pt; line-height: 1.14; letter-spacing: -.025em; font-weight: 800; margin: 0 0 5mm; max-width: 150mm; }
+.cover .lead { font-size: 11.5pt; opacity: .92; max-width: 135mm; margin: 0; }
+.cover-shots { position: absolute; left: 20mm; right: 20mm; top: 118mm; height: 112mm; }
+.cover-shots .shot-desktop { position: absolute; left: 0; top: 0; width: 140mm; border-radius: 3mm; box-shadow: 0 6mm 14mm rgba(10, 40, 40, .22); border: 1px solid rgba(0,0,0,.06); }
+.cover-shots .shot-phone { position: absolute; right: 0; top: 18mm; width: 44mm; border-radius: 5mm; border: 2mm solid #111; box-shadow: 0 6mm 14mm rgba(10, 40, 40, .28); background: #111; }
+.cover-meta { position: absolute; left: 20mm; right: 20mm; bottom: 16mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm 8mm; font-size: 9.5pt; font-weight: 600; border-top: 1px solid var(--line); padding-top: 6mm; }
+.cover-meta span { display: block; font-size: 7.5pt; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: .6mm; }
+.cover-meta .team { grid-column: 1 / -1; }
+.cover-meta .team:empty { display: none; }
+
+/* ---------- Daftar isi ---------- */
+.toc { break-after: page; }
+.toc h2 { font-size: 20pt; letter-spacing: -.02em; margin: 0 0 4mm; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: flex; align-items: baseline; gap: 2mm; color: var(--ink); padding: .35mm 0; line-height: 1.38; }
+.toc li a .t { flex: 0 1 auto; }
+.toc li a .dots { flex: 1 1 auto; border-bottom: 1px dotted #b8c2cb; transform: translateY(-1mm); }
+.toc li a .pg { flex: 0 0 auto; min-width: 7mm; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.toc li.l1 { margin-top: 1.2mm; }
+.toc li.l1 a { font-weight: 700; font-size: 10.5pt; }
+.toc li.l2 a { padding-left: 7mm; font-size: 9.2pt; }
+.toc .doc-note { margin-top: 6mm; padding: 4mm 5mm; background: var(--bg); border-radius: 2.5mm; font-size: 8.8pt; color: var(--muted); }
+
+/* ---------- Judul ---------- */
+h1.chapter { break-before: page; font-size: 21pt; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 5mm; padding-bottom: 4mm; border-bottom: 2px solid var(--primary); display: flex; align-items: baseline; gap: 4mm; }
+h1.chapter .num { color: var(--primary); }
+.chapter-intro { font-size: 10.5pt; color: var(--muted); margin-bottom: 6mm; }
+h2 { font-size: 13pt; letter-spacing: -.01em; margin: 7mm 0 2.5mm; break-after: avoid; }
+h2 .num { color: var(--primary); margin-right: 2mm; }
+h3 { font-size: 10.5pt; margin: 5mm 0 2mm; break-after: avoid; }
+h2 + p, h3 + p { break-before: avoid; }
+
+/* ---------- Langkah ---------- */
+ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 0 0 4mm; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 9mm; margin-bottom: 2.2mm; break-inside: avoid; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: .1mm; width: 5.8mm; height: 5.8mm; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-weight: 800; font-size: 8.5pt; display: grid; place-items: center; }
+ul.plain { margin: 0 0 4mm; padding-left: 5mm; }
+ul.plain li { margin-bottom: 1.2mm; }
+
+/* ---------- Kotak catatan ---------- */
+.note { border-radius: 2.5mm; padding: 3.2mm 4.5mm 3.2mm 12mm; margin: 3mm 0 5mm; position: relative; break-inside: avoid; font-size: 9pt; }
+.note > i { position: absolute; left: 4.2mm; top: 3.1mm; font-size: 11pt; }
+.note p:last-child, .note ul:last-child { margin-bottom: 0; }
+.note .title { font-weight: 800; display: block; margin-bottom: .6mm; }
+.note.tip { background: var(--primary-soft); } .note.tip > i { color: var(--primary); }
+.note.warn { background: var(--warn-soft); color: #4a2c06; } .note.warn > i { color: var(--warn); }
+.note.info { background: var(--info-soft); color: #13324e; } .note.info > i { color: var(--info); }
+
+/* ---------- Gambar ---------- */
+figure.fig { margin: 3mm 0 6mm; break-inside: avoid; counter-increment: fig; }
+figure.fig img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 2mm; }
+figure.fig.w85 img { width: 85%; margin: 0 auto; }
+figure.fig.w75 img { width: 75%; margin: 0 auto; }
+figure.fig.w60 img { width: 60%; margin: 0 auto; }
+figure.fig figcaption { font-size: 8.3pt; color: var(--muted); margin-top: 2mm; text-align: center; }
+figure.fig figcaption::before { content: "Gambar " counter(fig) ". "; font-weight: 700; color: var(--ink); }
+.fig-row { display: flex; gap: 6mm; justify-content: center; align-items: flex-start; }
+.fig-row figure.fig { flex: 0 0 auto; margin-top: 0; }
+.fig-row .phone img { width: 52mm; border-radius: 3mm; }
+.fig-row .panel img { width: 72mm; }
+.fig-row .phone figcaption, .fig-row .panel figcaption { max-width: 60mm; margin-left: auto; margin-right: auto; }
+.side { display: grid; grid-template-columns: 1fr 66mm; gap: 7mm; align-items: start; }
+.side figure.fig { margin-top: 1mm; }
+.side.narrow { grid-template-columns: 1fr 50mm; }
+
+/* ---------- Tabel ---------- */
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 6mm; font-size: 8.9pt; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { background: var(--primary-soft); color: var(--primary-dark); text-align: left; font-weight: 700; padding: 2mm 2.6mm; }
+td { padding: 2mm 2.6mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+td code { white-space: nowrap; }
+.badge { display: inline-block; font-size: 7.6pt; font-weight: 700; padding: .3mm 2mm; border-radius: 10mm; white-space: nowrap; }
+.b-warn { background: #fdeccd; color: #8a4b07; } .b-info { background: #dcebf8; color: #1e4e79; } .b-ok { background: #d8efe9; color: #0b5650; } .b-done { background: #e4e9ee; color: #34414e; } .b-off { background: #fbe0e0; color: #8f1d1d; }
+.role { display: inline-block; font-size: 7.4pt; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: .2mm 1.8mm; border-radius: 1.2mm; }
+.r-murid { background: #dcebf8; color: #1e4e79; } .r-tutor { background: #d8efe9; color: #0b5650; } .r-admin { background: #efe4fb; color: #5b2a91; }
+
+/* ---------- Kode ---------- */
+pre { font-family: "Cascadia Mono", Consolas, monospace; font-size: 8.4pt; line-height: 1.5; background: #17212b; color: #e6edf3; border-radius: 2mm; padding: 3mm 4mm; margin: 1.5mm 0 3mm; white-space: pre-wrap; break-inside: avoid; }
+pre .c { color: #8fa3b4; }
+
+/* ---------- Alur ---------- */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; margin: 3mm 0 6mm; break-inside: avoid; }
+.flow .step { border: 1px solid var(--line); border-radius: 2.5mm; padding: 3mm 3.2mm; background: #fff; position: relative; }
+.flow .step .n { font-weight: 800; color: var(--primary); font-size: 12pt; line-height: 1; }
+.flow .step .t { font-weight: 700; margin: 1.5mm 0 1mm; font-size: 9pt; line-height: 1.3; }
+.flow .step .d { font-size: 8pt; color: var(--muted); line-height: 1.4; }
+.flow .step .role { position: absolute; right: 2.5mm; top: 2.5mm; }
+
+.status-flow { display: flex; align-items: center; gap: 2mm; flex-wrap: wrap; margin: 2mm 0 4mm; }
+.status-flow i { color: var(--muted); }
+
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 2mm 0 6mm; }
+.feature-grid .card { border: 1px solid var(--line); border-radius: 2.5mm; padding: 3.5mm 4mm; break-inside: avoid; }
+.feature-grid .card h3 { margin: 1.5mm 0 2mm; }
+.feature-grid .card ul { margin: 0; padding-left: 4.5mm; font-size: 8.7pt; }
+.feature-grid .card li { margin-bottom: 1mm; }
+
+.qa { break-inside: avoid; margin-bottom: 4mm; }
+.qa .q { font-weight: 700; margin-bottom: 1mm; }
+.qa .q::before { content: "T: "; color: var(--primary); }
+.qa .a::before { content: "J: "; font-weight: 700; color: var(--muted); }
+.keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============================== SAMPUL ============================== -->
+<section class="cover">
+    <div class="cover-top">
+        <div class="brand"><span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span> KakTutor</div>
+        <p class="eyebrow">Panduan Pengguna · User Manual</p>
+        <h1>Belajar bareng kakak tingkat, dari cari tutor sampai sesi selesai.</h1>
+        <p class="lead">Panduan lengkap aplikasi peer tutoring KakTutor untuk murid, tutor, dan admin, termasuk cara instalasi dan akun demo.</p>
+    </div>
+    <div class="cover-shots">
+        <img class="shot-desktop" src="img/home.jpg" alt="">
+        <img class="shot-phone" src="img/home-mobile.jpg" alt="">
+    </div>
+    <div class="cover-meta">
+        <div><span>Mata kuliah</span>Web Programming</div>
+        <div><span>Teknologi</span>Laravel 12 · MySQL · Bootstrap 5</div>
+        <div><span>Versi dokumen</span>1.0 · Desember 2026</div>
+        <div class="team"><!-- Opsional: isi nama anggota kelompok, contoh:
+            <span>Disusun oleh</span>Nama Anggota 1 (NIM) · Nama Anggota 2 (NIM) · Nama Anggota 3 (NIM) --></div>
+    </div>
+</section>
+
+<!-- ============================== DAFTAR ISI ============================== -->
+<section class="toc">
+    <h2>Daftar Isi</h2>
+    <ol>
+        <li class="l1"><a href="#bab-1"><span class="t">1&nbsp;&nbsp;Pengenalan KakTutor</span><span class="dots"></span><span class="pg">3</span></a></li>
+        <li class="l2"><a href="#s-1-1"><span class="t">1.1&nbsp;&nbsp;Masalah yang diselesaikan</span><span class="dots"></span><span class="pg">3</span></a></li>
+        <li class="l2"><a href="#s-1-2"><span class="t">1.2&nbsp;&nbsp;Peran pengguna</span><span class="dots"></span><span class="pg">3</span></a></li>
+        <li class="l2"><a href="#s-1-3"><span class="t">1.3&nbsp;&nbsp;Alur utama</span><span class="dots"></span><span class="pg">4</span></a></li>
+        <li class="l1"><a href="#bab-2"><span class="t">2&nbsp;&nbsp;Fitur Utama</span><span class="dots"></span><span class="pg">5</span></a></li>
+        <li class="l1"><a href="#bab-3"><span class="t">3&nbsp;&nbsp;Instalasi &amp; Menjalankan Aplikasi</span><span class="dots"></span><span class="pg">6</span></a></li>
+        <li class="l2"><a href="#s-3-1"><span class="t">3.1&nbsp;&nbsp;Kebutuhan</span><span class="dots"></span><span class="pg">6</span></a></li>
+        <li class="l2"><a href="#s-3-2"><span class="t">3.2&nbsp;&nbsp;Langkah instalasi</span><span class="dots"></span><span class="pg">6</span></a></li>
+        <li class="l2"><a href="#s-3-3"><span class="t">3.3&nbsp;&nbsp;Membuka aplikasi dari HP</span><span class="dots"></span><span class="pg">7</span></a></li>
+        <li class="l2"><a href="#s-3-4"><span class="t">3.4&nbsp;&nbsp;Perintah lain yang berguna</span><span class="dots"></span><span class="pg">7</span></a></li>
+        <li class="l2"><a href="#s-3-5"><span class="t">3.5&nbsp;&nbsp;Mengatasi masalah instalasi</span><span class="dots"></span><span class="pg">8</span></a></li>
+        <li class="l1"><a href="#bab-4"><span class="t">4&nbsp;&nbsp;Akun Demo</span><span class="dots"></span><span class="pg">9</span></a></li>
+        <li class="l1"><a href="#bab-5"><span class="t">5&nbsp;&nbsp;Panduan Umum</span><span class="dots"></span><span class="pg">10</span></a></li>
+        <li class="l2"><a href="#s-5-1"><span class="t">5.1&nbsp;&nbsp;Mendaftar akun</span><span class="dots"></span><span class="pg">10</span></a></li>
+        <li class="l2"><a href="#s-5-2"><span class="t">5.2&nbsp;&nbsp;Masuk dan keluar</span><span class="dots"></span><span class="pg">11</span></a></li>
+        <li class="l2"><a href="#s-5-3"><span class="t">5.3&nbsp;&nbsp;Notifikasi dan pesan kesalahan</span><span class="dots"></span><span class="pg">11</span></a></li>
+        <li class="l2"><a href="#s-5-4"><span class="t">5.4&nbsp;&nbsp;Mengganti bahasa</span><span class="dots"></span><span class="pg">11</span></a></li>
+        <li class="l2"><a href="#s-5-5"><span class="t">5.5&nbsp;&nbsp;Mengelola akun</span><span class="dots"></span><span class="pg">12</span></a></li>
+        <li class="l2"><a href="#s-5-6"><span class="t">5.6&nbsp;&nbsp;Memakai KakTutor di HP</span><span class="dots"></span><span class="pg">13</span></a></li>
+        <li class="l1"><a href="#bab-6"><span class="t">6&nbsp;&nbsp;Panduan Murid</span><span class="dots"></span><span class="pg">14</span></a></li>
+        <li class="l2"><a href="#s-6-1"><span class="t">6.1&nbsp;&nbsp;Dashboard murid</span><span class="dots"></span><span class="pg">14</span></a></li>
+        <li class="l2"><a href="#s-6-2"><span class="t">6.2&nbsp;&nbsp;Mencari tutor</span><span class="dots"></span><span class="pg">14</span></a></li>
+        <li class="l2"><a href="#s-6-3"><span class="t">6.3&nbsp;&nbsp;Booking beberapa sesi sekaligus</span><span class="dots"></span><span class="pg">16</span></a></li>
+        <li class="l2"><a href="#s-6-4"><span class="t">6.4&nbsp;&nbsp;Membayar booking</span><span class="dots"></span><span class="pg">17</span></a></li>
+        <li class="l2"><a href="#s-6-5"><span class="t">6.5&nbsp;&nbsp;Menunggu verifikasi dan sesi terkonfirmasi</span><span class="dots"></span><span class="pg">18</span></a></li>
+        <li class="l2"><a href="#s-6-6"><span class="t">6.6&nbsp;&nbsp;Membatalkan booking</span><span class="dots"></span><span class="pg">19</span></a></li>
+        <li class="l2"><a href="#s-6-7"><span class="t">6.7&nbsp;&nbsp;Memberi ulasan</span><span class="dots"></span><span class="pg">20</span></a></li>
+        <li class="l1"><a href="#bab-7"><span class="t">7&nbsp;&nbsp;Panduan Tutor</span><span class="dots"></span><span class="pg">21</span></a></li>
+        <li class="l2"><a href="#s-7-1"><span class="t">7.1&nbsp;&nbsp;Langkah menjadi tutor aktif</span><span class="dots"></span><span class="pg">21</span></a></li>
+        <li class="l2"><a href="#s-7-2"><span class="t">7.2&nbsp;&nbsp;Mengisi profil tutor</span><span class="dots"></span><span class="pg">21</span></a></li>
+        <li class="l2"><a href="#s-7-3"><span class="t">7.3&nbsp;&nbsp;Membuka slot jadwal</span><span class="dots"></span><span class="pg">22</span></a></li>
+        <li class="l2"><a href="#s-7-4"><span class="t">7.4&nbsp;&nbsp;Mengelola booking masuk</span><span class="dots"></span><span class="pg">23</span></a></li>
+        <li class="l2"><a href="#s-7-5"><span class="t">7.5&nbsp;&nbsp;Dashboard dan ulasan</span><span class="dots"></span><span class="pg">24</span></a></li>
+        <li class="l1"><a href="#bab-8"><span class="t">8&nbsp;&nbsp;Panduan Admin</span><span class="dots"></span><span class="pg">26</span></a></li>
+        <li class="l2"><a href="#s-8-1"><span class="t">8.1&nbsp;&nbsp;Dashboard admin</span><span class="dots"></span><span class="pg">26</span></a></li>
+        <li class="l2"><a href="#s-8-2"><span class="t">8.2&nbsp;&nbsp;Verifikasi tutor</span><span class="dots"></span><span class="pg">26</span></a></li>
+        <li class="l2"><a href="#s-8-3"><span class="t">8.3&nbsp;&nbsp;Verifikasi pembayaran</span><span class="dots"></span><span class="pg">27</span></a></li>
+        <li class="l2"><a href="#s-8-4"><span class="t">8.4&nbsp;&nbsp;Memantau dan membatalkan booking</span><span class="dots"></span><span class="pg">29</span></a></li>
+        <li class="l2"><a href="#s-8-5"><span class="t">8.5&nbsp;&nbsp;Mengelola mata kuliah</span><span class="dots"></span><span class="pg">29</span></a></li>
+        <li class="l2"><a href="#s-8-6"><span class="t">8.6&nbsp;&nbsp;Mengelola pengguna</span><span class="dots"></span><span class="pg">30</span></a></li>
+        <li class="l1"><a href="#bab-9"><span class="t">9&nbsp;&nbsp;Referensi Status Booking</span><span class="dots"></span><span class="pg">32</span></a></li>
+        <li class="l1"><a href="#bab-10"><span class="t">10&nbsp;&nbsp;Tanya Jawab</span><span class="dots"></span><span class="pg">33</span></a></li>
+        <li class="l1"><a href="#lampiran-a"><span class="t">Lampiran A&nbsp;&nbsp;Pemenuhan Requirement Tugas</span><span class="dots"></span><span class="pg">34</span></a></li>
+    </ol>
+</section>
+
+<!-- ============================== BAB 1 ============================== -->
+<h1 class="chapter" id="bab-1"><span class="num">1</span> Pengenalan KakTutor</h1>
+<p class="chapter-intro">KakTutor adalah aplikasi web untuk memesan sesi belajar privat dengan kakak tingkat (<em>peer tutoring</em>) di kampus.</p>
+
+<h2 id="s-1-1"><span class="num">1.1</span>Masalah yang diselesaikan</h2>
+<p>Banyak mahasiswa kesulitan di mata kuliah tertentu, misalnya Calculus atau Data Structures, dan lebih nyaman bertanya ke kakak tingkat yang pernah lulus mata kuliah itu dengan nilai bagus. Selama ini prosesnya serba manual: mencari kenalan lewat grup chat, menanyakan jadwal kosong satu per satu, tawar-menawar fee, lalu transfer tanpa bukti yang jelas. Di sisi lain, kakak tingkat yang mau mengajar tidak punya tempat untuk menawarkan diri.</p>
+<p>KakTutor merapikan proses itu dalam satu tempat:</p>
+<ul class="plain">
+    <li>Murid bisa melihat tutor per mata kuliah, lengkap dengan fee, rating, ulasan, dan <strong>slot jadwal kosong</strong> yang nyata.</li>
+    <li>Murid bisa <strong>booking beberapa sesi sekaligus</strong>. Slot langsung terkunci sehingga tidak bisa diambil dua orang.</li>
+    <li>Pembayaran dicatat dengan <strong>bukti transfer yang diverifikasi admin</strong>, jadi tutor hanya mengajar sesi yang sudah dibayar.</li>
+    <li>Tutor baru <strong>ditinjau admin</strong> sebelum tampil, sehingga kualitas profil tetap terjaga.</li>
+</ul>
+
+<h2 id="s-1-2"><span class="num">1.2</span>Peran pengguna</h2>
+<table>
+    <thead><tr><th style="width:18%">Peran</th><th>Siapa</th><th style="width:44%">Yang bisa dilakukan</th></tr></thead>
+    <tbody>
+        <tr><td><span class="role r-murid">Murid</span></td><td>Mahasiswa yang butuh bantuan belajar.</td><td>Mencari tutor, booking sesi, mengunggah bukti bayar, membatalkan booking, memberi ulasan.</td></tr>
+        <tr><td><span class="role r-tutor">Tutor</span></td><td>Kakak tingkat yang menguasai mata kuliah tertentu.</td><td>Mengisi profil, membuka slot jadwal, mengisi link meeting atau lokasi, menandai sesi selesai, melihat ulasan dan pendapatan.</td></tr>
+        <tr><td><span class="role r-admin">Admin</span></td><td>Pengelola aplikasi (misalnya himpunan mahasiswa).</td><td>Memverifikasi tutor dan pembayaran, memantau booking, mengelola mata kuliah dan pengguna.</td></tr>
+    </tbody>
+</table>
+<p>Pengunjung yang belum masuk (tamu) tetap bisa melihat beranda, daftar tutor, dan profil tutor. Untuk booking, tamu diminta masuk atau mendaftar dulu. Setelah masuk, mereka dikembalikan ke profil tutor yang tadi dibuka.</p>
+
+<div class="keep">
+<h2 id="s-1-3"><span class="num">1.3</span>Alur utama</h2>
+<p>Satu siklus belajar di KakTutor berjalan seperti ini:</p>
+<div class="flow">
+    <div class="step"><span class="role r-tutor">Tutor</span><div class="n">1</div><div class="t">Isi profil &amp; diverifikasi</div><div class="d">Tutor mengisi profil, admin meninjau lalu menyetujui.</div></div>
+    <div class="step"><span class="role r-tutor">Tutor</span><div class="n">2</div><div class="t">Buka slot jadwal</div><div class="d">Tutor menambahkan tanggal dan jam kosongnya.</div></div>
+    <div class="step"><span class="role r-murid">Murid</span><div class="n">3</div><div class="t">Booking sesi</div><div class="d">Murid memilih mata kuliah dan satu atau beberapa slot.</div></div>
+    <div class="step"><span class="role r-murid">Murid</span><div class="n">4</div><div class="t">Bayar &amp; unggah bukti</div><div class="d">Transfer sesuai tagihan sebelum batas waktu, lalu unggah bukti.</div></div>
+    <div class="step"><span class="role r-admin">Admin</span><div class="n">5</div><div class="t">Verifikasi pembayaran</div><div class="d">Admin mencocokkan bukti, lalu menerima atau menolaknya.</div></div>
+    <div class="step"><span class="role r-tutor">Tutor</span><div class="n">6</div><div class="t">Isi link / lokasi</div><div class="d">Tutor mengisi link Google Meet/Zoom atau tempat ketemu.</div></div>
+    <div class="step"><span class="role r-tutor">Tutor</span><div class="n">7</div><div class="t">Sesi &amp; tandai selesai</div><div class="d">Setelah sesi terakhir berakhir, tutor menandai booking selesai.</div></div>
+    <div class="step"><span class="role r-murid">Murid</span><div class="n">8</div><div class="t">Beri ulasan</div><div class="d">Murid memberi rating 1–5 bintang dan komentar.</div></div>
+</div>
+</div>
+<p>Semua alur dimulai dari beranda. Dari sini pengunjung bisa langsung mencari tutor, melihat mata kuliah populer, atau mendaftar sebagai murid maupun tutor.</p>
+<figure class="fig"><img src="img/home.jpg" alt=""><figcaption>Beranda KakTutor.</figcaption></figure>
+
+<!-- ============================== BAB 2 ============================== -->
+<h1 class="chapter" id="bab-2"><span class="num">2</span> Fitur Utama</h1>
+<p class="chapter-intro">Ringkasan fitur per peran. Detail cara pakainya ada di Bab 5 sampai Bab 8.</p>
+
+<div class="feature-grid">
+    <div class="card">
+        <span class="role r-murid">Murid</span>
+        <h3>Belajar</h3>
+        <ul>
+            <li>Cari tutor dengan filter mata kuliah, mode (online/tatap muka), fee maksimal, dan urutan.</li>
+            <li>Profil tutor: bio, fee, durasi, ringkasan rating, ulasan, slot 30 hari ke depan.</li>
+            <li>Booking 1–8 sesi sekaligus dalam satu transaksi.</li>
+            <li>Unggah bukti bayar (transfer bank / e-wallet).</li>
+            <li>Pantau status per booking, batalkan sebelum membayar.</li>
+            <li>Rating &amp; ulasan, bisa diubah atau dihapus.</li>
+        </ul>
+    </div>
+    <div class="card">
+        <span class="role r-tutor">Tutor</span>
+        <h3>Mengajar</h3>
+        <ul>
+            <li>Profil tutor: 1–5 mata kuliah, fee, durasi, cara mengajar.</li>
+            <li>Langkah onboarding sampai diverifikasi admin.</li>
+            <li>Slot jadwal: tambah, ubah, hapus, ulangi tiap minggu.</li>
+            <li>Booking masuk: isi link meeting atau lokasi, tandai selesai.</li>
+            <li>Dashboard: sesi mendatang, pendapatan, rating.</li>
+            <li>Daftar ulasan dengan filter bintang.</li>
+        </ul>
+    </div>
+    <div class="card">
+        <span class="role r-admin">Admin</span>
+        <h3>Mengelola</h3>
+        <ul>
+            <li>Dashboard: nilai transaksi, grafik pembayaran 8 minggu, mata kuliah dan tutor teratas.</li>
+            <li>Verifikasi tutor: setujui, tolak dengan catatan, atau cabut verifikasi.</li>
+            <li>Verifikasi pembayaran dengan pratinjau bukti.</li>
+            <li>Pantau semua booking dan batalkan bila perlu.</li>
+            <li>CRUD mata kuliah dan pengguna.</li>
+        </ul>
+    </div>
+</div>
+
+<h3>Fitur untuk semua pengguna</h3>
+<table>
+    <thead><tr><th style="width:28%">Fitur</th><th>Keterangan</th></tr></thead>
+    <tbody>
+        <tr><td>Dua bahasa</td><td>Bahasa Indonesia (bawaan) dan English, termasuk pesan validasi. Bisa diganti kapan saja dari navbar.</td></tr>
+        <tr><td>Tampilan responsif</td><td>Nyaman dipakai di HP, tablet, dan laptop. Di HP, menu samping berubah menjadi tombol <span class="ui">Menu</span>.</td></tr>
+        <tr><td>Notifikasi</td><td>Setiap aksi menampilkan pesan berhasil atau gagal di pojok kanan atas. Kolom yang salah diberi tanda merah lengkap dengan penjelasannya.</td></tr>
+        <tr><td>Hak akses per peran</td><td>Setiap halaman hanya bisa dibuka peran yang berhak, dan pengguna hanya bisa mengubah datanya sendiri. Misalnya, tutor tidak bisa mengubah slot milik tutor lain.</td></tr>
+        <tr><td>Keamanan data</td><td>Kata sandi disimpan terenkripsi. Bukti bayar disimpan privat dan hanya bisa dibuka pemilik booking dan admin. Login dibatasi 5 kali percobaan.</td></tr>
+        <tr><td>Pembatalan otomatis</td><td>Booking yang tidak dibayar sampai batas waktu dibatalkan otomatis, dan slotnya dilepas untuk murid lain.</td></tr>
+    </tbody>
+</table>
+
+<!-- ============================== BAB 3 ============================== -->
+<h1 class="chapter" id="bab-3"><span class="num">3</span> Instalasi &amp; Menjalankan Aplikasi</h1>
+<p class="chapter-intro">Langkah di bab ini sudah diuji dari folder proyek yang masih bersih (tanpa <code>vendor</code> dan <code>.env</code>) di Windows dengan XAMPP.</p>
+
+<h2 id="s-3-1"><span class="num">3.1</span>Kebutuhan</h2>
+<table>
+    <thead><tr><th style="width:30%">Perangkat lunak</th><th>Keterangan</th></tr></thead>
+    <tbody>
+        <tr><td>XAMPP</td><td>Berisi PHP 8.2 atau lebih baru dan MySQL/MariaDB. Yang perlu dinyalakan cukup <strong>MySQL</strong>.</td></tr>
+        <tr><td>Composer</td><td>Untuk memasang dependensi Laravel. Unduh dari getcomposer.org.</td></tr>
+        <tr><td>Browser modern</td><td>Google Chrome, Microsoft Edge, atau Firefox versi terbaru.</td></tr>
+    </tbody>
+</table>
+<div class="note info"><i class="bi bi-info-circle-fill"></i><span class="title">Tidak perlu Node.js</span>Tampilan memakai Bootstrap dan JavaScript biasa yang sudah ada di folder <code>public</code>, jadi tidak perlu menjalankan <code>npm install</code> atau <code>npm run build</code>.</div>
+
+<h2 id="s-3-2"><span class="num">3.2</span>Langkah instalasi</h2>
+<ol class="steps">
+    <li><strong>Salin folder proyek</strong> ke komputer, misalnya ke <code>D:\kaktutor</code>, lalu buka terminal (Command Prompt atau PowerShell) di folder itu.</li>
+    <li><strong>Nyalakan MySQL</strong> lewat XAMPP Control Panel (klik <span class="ui">Start</span> di baris MySQL).</li>
+    <li><strong>Buat database</strong> bernama <code>kaktutor</code> lewat phpMyAdmin (<code>http://localhost/phpmyadmin</code> → <span class="ui">New</span>), dengan collation <code>utf8mb4_unicode_ci</code>.</li>
+    <li><strong>Pasang dependensi</strong> Laravel:
+        <pre>composer install</pre></li>
+    <li><strong>Buat file konfigurasi</strong> dari contohnya:
+        <pre>copy .env.example .env</pre>
+        Lalu buka <code>.env</code> dan sesuaikan bagian database. Isi bawaannya sudah cocok untuk XAMPP standar; ubah <code>DB_PORT</code> kalau MySQL-mu memakai port lain (misalnya 3307), dan isi <code>DB_PASSWORD</code> kalau user root-mu memakai kata sandi.
+        <pre>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=kaktutor
+DB_USERNAME=root
+DB_PASSWORD=</pre></li>
+    <li><strong>Buat kunci aplikasi:</strong>
+        <pre>php artisan key:generate</pre></li>
+    <li><strong>Buat tabel dan isi data demo:</strong>
+        <pre>php artisan migrate --seed</pre>
+        Perintah ini membuat semua tabel dan mengisinya dengan mata kuliah, akun demo, slot jadwal, booking, dan ulasan contoh (lihat Bab 4).</li>
+    <li><strong>Hubungkan folder penyimpanan</strong> supaya foto profil bisa tampil:
+        <pre>php artisan storage:link</pre></li>
+    <li><strong>Jalankan aplikasi:</strong>
+        <pre>php artisan serve</pre>
+        Buka <code>http://127.0.0.1:8000</code> di browser. Biarkan terminal tetap terbuka selama aplikasi dipakai; tekan <span class="kbd">Ctrl</span>+<span class="kbd">C</span> untuk menghentikannya.</li>
+</ol>
+
+<h2 id="s-3-3"><span class="num">3.3</span>Membuka aplikasi dari HP</h2>
+<p>Untuk uji coba di HP (misalnya saat evaluasi dengan pengguna), laptop dan HP harus tersambung ke Wi-Fi yang sama.</p>
+<ol class="steps">
+    <li>Jalankan server agar bisa diakses dari perangkat lain:
+        <pre>php artisan serve --host=0.0.0.0 --port=8000</pre></li>
+    <li>Cari alamat IP laptop dengan perintah <code>ipconfig</code>, lalu lihat baris <em>IPv4 Address</em> (contoh: <code>192.168.1.10</code>).</li>
+    <li>Di HP, buka <code>http://192.168.1.10:8000</code> (ganti dengan IP laptopmu).</li>
+    <li>Kalau Windows menampilkan peringatan firewall untuk PHP, pilih <span class="ui">Allow access</span> untuk jaringan privat.</li>
+</ol>
+
+<h2 id="s-3-4"><span class="num">3.4</span>Perintah lain yang berguna</h2>
+<table>
+    <thead><tr><th style="width:42%">Perintah</th><th>Fungsi</th></tr></thead>
+    <tbody>
+        <tr><td><code>php artisan migrate:fresh --seed</code></td><td>Mengembalikan semua data ke kondisi demo awal. <strong>Semua data yang ada akan dihapus.</strong> Berguna sebelum presentasi atau sebelum uji coba berikutnya.</td></tr>
+        <tr><td><code>php artisan bookings:expire</code></td><td>Membatalkan booking yang lewat batas bayar saat itu juga. Biasanya tidak perlu dijalankan manual, karena aplikasi sudah memeriksanya setiap kali dibuka.</td></tr>
+        <tr><td><code>php artisan schedule:work</code></td><td>Menjalankan pengecekan booking kedaluwarsa setiap menit di latar belakang (opsional).</td></tr>
+    </tbody>
+</table>
+<div class="note warn"><i class="bi bi-exclamation-triangle-fill"></i><span class="title">Sebelum dipakai orang lain</span>Untuk uji coba bersama pengguna atau server sungguhan, ubah <code>APP_DEBUG=true</code> menjadi <code>APP_DEBUG=false</code> di file <code>.env</code>. Dengan begitu, kalau terjadi error, yang tampil halaman error biasa, bukan detail teknis yang bisa membocorkan konfigurasi.</div>
+
+<h2 id="s-3-5"><span class="num">3.5</span>Mengatasi masalah instalasi</h2>
+<table>
+    <thead><tr><th style="width:40%">Pesan / gejala</th><th>Penyebab dan solusi</th></tr></thead>
+    <tbody>
+        <tr><td><code>SQLSTATE[HY000] [2002]</code> atau <em>connection refused</em></td><td>MySQL belum menyala atau port di <code>.env</code> salah. Nyalakan MySQL di XAMPP dan cocokkan <code>DB_PORT</code> dengan port di XAMPP Control Panel.</td></tr>
+        <tr><td><code>Unknown database 'kaktutor'</code></td><td>Database belum dibuat. Ulangi langkah 3.</td></tr>
+        <tr><td><em>No application encryption key has been specified</em></td><td>Langkah 6 terlewat. Jalankan <code>php artisan key:generate</code>.</td></tr>
+        <tr><td>Foto profil tidak muncul</td><td>Langkah 8 terlewat. Jalankan <code>php artisan storage:link</code>.</td></tr>
+        <tr><td><em>Failed to listen on 127.0.0.1:8000</em></td><td>Port 8000 sedang dipakai aplikasi lain. Jalankan <code>php artisan serve --port=8080</code> lalu buka port tersebut.</td></tr>
+        <tr><td>Halaman "Sesi kedaluwarsa" atau form minta dikirim ulang</td><td>Halaman dibiarkan terbuka terlalu lama (lebih dari 2 jam). Isian form tetap tersimpan, cukup klik kirim lagi.</td></tr>
+    </tbody>
+</table>
+
+<!-- ============================== BAB 4 ============================== -->
+<h1 class="chapter" id="bab-4"><span class="num">4</span> Akun Demo</h1>
+<p class="chapter-intro">Akun berikut dibuat otomatis oleh <code>php artisan migrate --seed</code>. Kata sandi semua akun demo adalah <code>password</code>.</p>
+<table>
+    <thead><tr><th style="width:14%">Peran</th><th style="width:31%">Email</th><th style="width:20%">Nama</th><th>Kondisi akun</th></tr></thead>
+    <tbody>
+        <tr><td><span class="role r-admin">Admin</span></td><td><code>admin@kaktutor.test</code></td><td>Admin KakTutor</td><td>Ada 2 bukti bayar dan 1 profil tutor yang menunggu dicek.</td></tr>
+        <tr><td><span class="role r-murid">Murid</span></td><td><code>murid@kaktutor.test</code></td><td>Budi Santoso</td><td>Punya booking di setiap status: menunggu pembayaran, menunggu verifikasi, terkonfirmasi, selesai (satu belum diulas), dan dibatalkan.</td></tr>
+        <tr><td><span class="role r-tutor">Tutor</span></td><td><code>tutor@kaktutor.test</code></td><td>Rani Aulia</td><td>Terverifikasi, punya slot, booking masuk, dan ulasan. Ada 1 booking yang siap ditandai selesai.</td></tr>
+        <tr><td><span class="role r-tutor">Tutor</span></td><td><code>tutor.baru@kaktutor.test</code></td><td>Andi Saputra</td><td>Baru mendaftar, belum mengisi profil tutor.</td></tr>
+        <tr><td><span class="role r-tutor">Tutor</span></td><td><code>yoga@kaktutor.test</code></td><td>Yoga Prasetyo</td><td>Profil sudah dikirim, menunggu verifikasi admin.</td></tr>
+        <tr><td><span class="role r-tutor">Tutor</span></td><td><code>bayu@kaktutor.test</code></td><td>Bayu Kurniawan</td><td>Profil ditolak admin dan perlu diperbaiki.</td></tr>
+        <tr><td><span class="role r-tutor">Tutor</span></td><td><code>fajar@</code>, <code>nadia@</code>, <code>kevin@</code>, <code>salsa@kaktutor.test</code></td><td>Fajar, Nadia, Kevin, Salsabila</td><td>Tutor terverifikasi lain untuk mengisi daftar tutor.</td></tr>
+    </tbody>
+</table>
+<div class="note warn"><i class="bi bi-exclamation-triangle-fill"></i><span class="title">Data demo, bukan uang sungguhan</span>Nomor rekening dan e-wallet yang tampil di halaman pembayaran adalah data contoh. KakTutor tidak memproses uang. Admin hanya mencocokkan bukti transfer yang diunggah murid.</div>
+<div class="note info"><i class="bi bi-image"></i><span class="title">Tentang screenshot di panduan ini</span>Semua screenshot diambil dari aplikasi yang berjalan dengan data demo di atas. Nama orang, nomor rekening, dan nominal di dalamnya adalah data contoh. Tanggal dan angka di layarmu bisa berbeda karena data demo dibuat relatif terhadap tanggal saat seeder dijalankan.</div>
+<div class="note tip"><i class="bi bi-lightbulb-fill"></i><span class="title">Mencoba alur lengkap</span>Buka dua browser berbeda (misalnya Chrome dan Edge, atau satu jendela biasa dan satu jendela samaran/incognito). Masuk sebagai murid di satu browser dan sebagai admin atau tutor di browser lainnya, lalu ikuti alur di Bab 1.3.</div>
+
+<!-- ============================== BAB 5 ============================== -->
+<h1 class="chapter" id="bab-5"><span class="num">5</span> Panduan Umum</h1>
+<p class="chapter-intro">Hal-hal yang sama untuk semua peran: mendaftar, masuk, membaca notifikasi, mengganti bahasa, dan mengatur akun.</p>
+
+<h2 id="s-5-1"><span class="num">5.1</span>Mendaftar akun</h2>
+<ol class="steps">
+    <li>Di beranda, klik <span class="ui">Daftar</span> di pojok kanan atas. Klik <span class="ui">Mulai Belajar</span> kalau ingin mencari tutor, atau <span class="ui">Daftar Jadi Tutor</span> kalau ingin mengajar.</li>
+    <li>Pilih tujuanmu: <span class="ui">Belajar</span> (akun murid) atau <span class="ui">Jadi tutor</span> (akun tutor).</li>
+    <li>Isi nama lengkap, email, dan kata sandi. Kata sandi minimal 8 karakter dan harus berisi huruf dan angka. Nomor HP wajib untuk tutor (format <code>08xxxxxxxxxx</code>) dan opsional untuk murid.</li>
+    <li>Klik <span class="ui">Buat Akun</span>. Kamu langsung masuk dan diarahkan ke dashboard sesuai peranmu.</li>
+</ol>
+<figure class="fig w85"><img src="img/register.jpg" alt=""><figcaption>Halaman pendaftaran. Pilih “Belajar” atau “Jadi tutor”, lalu isi data akun.</figcaption></figure>
+
+<h2 id="s-5-2"><span class="num">5.2</span>Masuk dan keluar</h2>
+<div class="side">
+    <div>
+        <ol class="steps">
+            <li>Klik <span class="ui">Masuk</span> di navbar.</li>
+            <li>Isi email dan kata sandi. Centang <span class="ui">Ingat saya</span> kalau tidak ingin login ulang di perangkat pribadi.</li>
+            <li>Klik <span class="ui">Masuk</span>. Kamu diarahkan ke dashboard sesuai peran (murid, tutor, atau admin).</li>
+        </ol>
+        <p>Untuk keluar, klik <span class="ui">Keluar</span> di menu samping dashboard atau di menu nama akun pada navbar.</p>
+        <div class="note info"><i class="bi bi-shield-lock-fill"></i>Setelah 5 kali salah memasukkan kata sandi, form login dikunci sementara. Tunggu beberapa saat sesuai pesan yang muncul, lalu coba lagi.</div>
+    </div>
+    <figure class="fig"><img src="img/login.jpg" alt="" style="height:62mm;object-fit:cover;object-position:center top"><figcaption>Halaman masuk.</figcaption></figure>
+</div>
+
+<h2 id="s-5-3"><span class="num">5.3</span>Notifikasi dan pesan kesalahan</h2>
+<p>Setiap aksi penting (menyimpan, mengirim, membatalkan) memunculkan notifikasi di pojok kanan atas:</p>
+<ul class="plain">
+    <li><strong>Hijau, “Berhasil”</strong>: aksi berhasil disimpan.</li>
+    <li><strong>Merah, “Gagal”</strong>: aksi tidak bisa dilakukan. Kalau ada isian yang salah, kolomnya diberi garis merah dan penjelasan di bawahnya. Isian lain tetap tersimpan, jadi kamu cukup memperbaiki kolom yang ditandai.</li>
+    <li><strong>Kuning, “Perhatian”</strong> dan <strong>biru, “Info”</strong>: informasi yang perlu kamu tahu, misalnya halaman terlalu lama dibiarkan terbuka.</li>
+</ul>
+<div class="fig-row">
+    <figure class="fig" style="width:84mm"><img src="img/account-success.jpg" alt="" style="height:50mm;object-fit:cover;object-position:right top"><figcaption>Notifikasi berhasil setelah menyimpan profil.</figcaption></figure>
+    <figure class="fig" style="width:84mm"><img src="img/register-errors.jpg" alt="" style="height:50mm;object-fit:cover;object-position:right top"><figcaption>Notifikasi gagal dan kolom yang belum sesuai.</figcaption></figure>
+</div>
+
+<h2 id="s-5-4"><span class="num">5.4</span>Mengganti bahasa</h2>
+<div class="side">
+    <div>
+        <p>KakTutor tersedia dalam Bahasa Indonesia dan English. Klik tombol bahasa (<span class="ui">ID</span> / <span class="ui">EN</span>) di navbar, lalu pilih bahasa. Semua teks, termasuk pesan validasi dan format tanggal, langsung berganti, dan pilihanmu diingat selama sesi.</p>
+    </div>
+    <figure class="fig"><img src="img/lang-switch.jpg" alt=""><figcaption>Menu pilihan bahasa.</figcaption></figure>
+</div>
+<figure class="fig w85"><img src="img/home-en.jpg" alt=""><figcaption>Beranda dalam bahasa Inggris.</figcaption></figure>
+
+<h2 id="s-5-5"><span class="num">5.5</span>Mengelola akun</h2>
+<p>Buka <span class="ui">Akun Saya</span> dari menu samping. Halaman ini punya dua bagian:</p>
+<ul class="plain">
+    <li><strong>Informasi profil</strong>: ganti foto profil (JPG, PNG, atau WEBP, maksimal 2 MB), nama, email, dan nomor HP, lalu klik <span class="ui">Simpan Perubahan</span>. Foto yang sudah diunggah bisa dihapus lagi.</li>
+    <li><strong>Ganti kata sandi</strong>: isi kata sandi saat ini, kata sandi baru, dan ulangi kata sandi baru, lalu klik <span class="ui">Ganti Kata Sandi</span>.</li>
+</ul>
+<figure class="fig"><img src="img/account.jpg" alt="" style="height:96mm;object-fit:cover;object-position:top"><figcaption>Halaman Akun Saya.</figcaption></figure>
+
+<h2 id="s-5-6"><span class="num">5.6</span>Memakai KakTutor di HP</h2>
+<p>Semua halaman menyesuaikan diri dengan layar HP. Menu navigasi atas bisa dibuka lewat tombol <i class="bi bi-list"></i>. Di halaman dashboard, menu samping dibuka lewat tombol <span class="ui">Menu</span>, dan di halaman Cari Tutor filter dibuka lewat tombol <span class="ui">Tampilkan filter</span>.</p>
+<div class="fig-row">
+    <figure class="fig phone"><img src="img/tutors-mobile.jpg" alt=""><figcaption>Daftar tutor di HP.</figcaption></figure>
+    <figure class="fig phone"><img src="img/student-dashboard-mobile-menu.jpg" alt=""><figcaption>Menu dashboard di HP.</figcaption></figure>
+    <figure class="fig phone"><img src="img/tutor-dashboard-mobile.jpg" alt=""><figcaption>Dashboard tutor di HP.</figcaption></figure>
+</div>
+
+<!-- ============================== BAB 6 ============================== -->
+<h1 class="chapter" id="bab-6"><span class="num">6</span> Panduan Murid</h1>
+<p class="chapter-intro">Contoh di bab ini memakai akun murid demo <code>murid@kaktutor.test</code> (Budi Santoso).</p>
+
+<h2 id="s-6-1"><span class="num">6.1</span>Dashboard murid</h2>
+<p>Setelah masuk, murid melihat ringkasan belajarnya:</p>
+<ul class="plain">
+    <li>Pengingat di bagian atas, misalnya booking yang menunggu pembayaran atau sesi selesai yang belum diulas.</li>
+    <li>Jumlah booking berjalan, sesi mendatang, dan booking selesai.</li>
+    <li>Daftar sesi mendatang dan pintasan ke mata kuliah populer.</li>
+</ul>
+<p>Menu samping berisi <span class="ui">Dashboard</span>, <span class="ui">Cari Tutor</span>, <span class="ui">Booking Saya</span>, <span class="ui">Ulasan Saya</span>, dan <span class="ui">Akun Saya</span>. Angka berwarna oranye di menu menandakan ada hal yang perlu ditindaklanjuti.</p>
+<figure class="fig"><img src="img/student-dashboard.jpg" alt=""><figcaption>Dashboard murid.</figcaption></figure>
+
+<h2 id="s-6-2"><span class="num">6.2</span>Mencari tutor</h2>
+<ol class="steps">
+    <li>Klik <span class="ui">Cari Tutor</span>.</li>
+    <li>Gunakan filter di sisi kiri: kata kunci (nama tutor atau topik), <strong>mata kuliah</strong>, <strong>mode belajar</strong> (online / tatap muka), dan <strong>fee maksimal</strong>. Klik <span class="ui">Terapkan</span>.</li>
+    <li>Atur urutan lewat <span class="ui">Urutkan</span>: Rekomendasi, Rating tertinggi, Fee termurah, Fee termahal, atau Tutor terbaru.</li>
+    <li>Setiap kartu tutor menampilkan rating, mata kuliah, fee per sesi, dan slot terdekat. Klik kartu untuk membuka profil tutor.</li>
+</ol>
+<figure class="fig"><img src="img/tutors.jpg" alt="" style="height:100mm;object-fit:cover;object-position:top"><figcaption>Halaman Cari Tutor dengan filter dan daftar tutor.</figcaption></figure>
+<p>Profil tutor berisi bio, detail sesi (fee, durasi, mode belajar, lokasi), mata kuliah yang diajar, ringkasan rating per bintang, dan ulasan murid. Klik <span class="ui">Lihat semua … ulasan</span> untuk menampilkan seluruh ulasan.</p>
+<figure class="fig"><img src="img/tutor-profile.jpg" alt="" style="height:94mm;object-fit:cover;object-position:top"><figcaption>Profil tutor. Form booking ada di sisi kanan.</figcaption></figure>
+
+<h2 id="s-6-3"><span class="num">6.3</span>Booking beberapa sesi sekaligus</h2>
+<ol class="steps">
+    <li>Di profil tutor, pilih <strong>mata kuliah</strong> pada form <span class="ui">Booking sesi</span>.</li>
+    <li>Kalau tutor mengajar online dan tatap muka, pilih <strong>mode belajar</strong>.</li>
+    <li>Pada <strong>Pilih slot jadwal</strong>, klik satu atau beberapa jam yang tersedia (maksimal 8 sesi per booking). Slot yang dipilih berwarna hijau, dan total harga di bawahnya langsung dihitung.</li>
+    <li>Isi <strong>Catatan untuk tutor</strong> (opsional), misalnya bab yang ingin dibahas.</li>
+    <li>Klik <span class="ui">Booking N sesi</span>. Booking dibuat dengan status <span class="badge b-warn">Menunggu pembayaran</span>, dan slotnya langsung terkunci untukmu.</li>
+</ol>
+<figure class="fig"><img src="img/tutor-profile-booking.jpg" alt=""><figcaption>Memilih dua slot. Total dan tombol booking menyesuaikan jumlah sesi.</figcaption></figure>
+<div class="note info"><i class="bi bi-info-circle-fill"></i><span class="title">Aturan booking</span>
+    <ul class="plain">
+        <li>Hanya slot dalam 30 hari ke depan yang ditampilkan, dan booking paling lambat 2 jam sebelum sesi dimulai.</li>
+        <li>Kalau slot keburu dibooking murid lain, kamu akan diminta memilih slot lain.</li>
+        <li>Kamu tidak bisa memilih slot yang bentrok dengan sesi lain milikmu sendiri.</li>
+    </ul>
+</div>
+
+<h2 id="s-6-4"><span class="num">6.4</span>Membayar booking</h2>
+<p>Setelah booking dibuat, halaman detail booking menampilkan tagihan dan batas waktu pembayaran. Batasnya 24 jam setelah booking, tetapi paling lambat 1 jam sebelum sesi pertama.</p>
+<div class="side narrow">
+    <div>
+        <ol class="steps">
+            <li>Transfer <strong>tepat sejumlah total tagihan</strong> ke salah satu rekening atau e-wallet yang tertera.</li>
+            <li>Di bagian <strong>Unggah bukti bayar</strong>, pilih metode pembayaran: <span class="ui">Transfer bank</span> atau <span class="ui">E-wallet</span>.</li>
+            <li>Isi <strong>nama pengirim</strong> sesuai nama di rekening atau e-wallet yang dipakai.</li>
+            <li>Isi <strong>nominal yang ditransfer</strong>. Nominal harus sama persis dengan total tagihan.</li>
+            <li>Pilih file foto atau screenshot bukti bayar (JPG, PNG, atau PDF, maksimal 2 MB).</li>
+            <li>Klik <span class="ui">Kirim Bukti Bayar</span>. Status booking berubah menjadi <span class="badge b-info">Menunggu verifikasi</span>.</li>
+        </ol>
+        <div class="note warn"><i class="bi bi-alarm-fill"></i><span class="title">Jangan lewat batas waktu</span>Booking yang belum dibayar sampai batas waktunya dibatalkan otomatis, dan slotnya dilepas untuk murid lain.</div>
+    </div>
+    <figure class="fig"><img src="img/student-payment-panel.jpg" alt=""><figcaption>Panel pembayaran di halaman detail booking.</figcaption></figure>
+</div>
+<figure class="fig"><img src="img/student-payment.jpg" alt="" style="height:105mm;object-fit:cover;object-position:top"><figcaption>Detail booking berstatus menunggu pembayaran.</figcaption></figure>
+
+<h2 id="s-6-5"><span class="num">6.5</span>Menunggu verifikasi dan sesi terkonfirmasi</h2>
+<p>Admin akan mengecek bukti bayarmu, biasanya kurang dari 1×24 jam. Ada dua kemungkinan hasilnya:</p>
+<ul class="plain">
+    <li><strong>Diterima</strong>: status menjadi <span class="badge b-ok">Terkonfirmasi</span>. Tutor akan mengisi link meeting (online) atau lokasi (tatap muka), yang tampil di halaman detail booking.</li>
+    <li><strong>Ditolak</strong>: status kembali ke <span class="badge b-warn">Menunggu pembayaran</span>, lengkap dengan catatan admin (misalnya nominal kurang) dan batas waktu baru. Perbaiki, lalu unggah ulang bukti bayar.</li>
+</ul>
+<figure class="fig"><img src="img/student-waiting.jpg" alt="" style="height:88mm;object-fit:cover;object-position:top"><figcaption>Booking yang bukti bayarnya sedang dicek admin.</figcaption></figure>
+<figure class="fig"><img src="img/student-confirmed.jpg" alt="" style="height:88mm;object-fit:cover;object-position:top"><figcaption>Booking terkonfirmasi, lengkap dengan lokasi sesi dan kontak tutor.</figcaption></figure>
+<p>Semua booking bisa dilihat di <span class="ui">Booking Saya</span>, dikelompokkan dalam tab <span class="ui">Berjalan</span>, <span class="ui">Selesai</span>, <span class="ui">Dibatalkan</span>, dan <span class="ui">Semua</span>.</p>
+<figure class="fig"><img src="img/student-bookings.jpg" alt="" style="height:72mm;object-fit:cover;object-position:top"><figcaption>Halaman Booking Saya.</figcaption></figure>
+
+<h2 id="s-6-6"><span class="num">6.6</span>Membatalkan booking</h2>
+<ol class="steps">
+    <li>Buka detail booking yang masih berstatus <span class="badge b-warn">Menunggu pembayaran</span>.</li>
+    <li>Klik <span class="ui">Batalkan Booking</span> di bawah panel pembayaran.</li>
+    <li>Tulis alasan pembatalan (minimal 5 karakter), lalu klik <span class="ui">Ya, Batalkan</span>. Slotnya langsung dilepas.</li>
+</ol>
+<div class="note info"><i class="bi bi-info-circle-fill"></i>Booking hanya bisa kamu batalkan sendiri <strong>sebelum mengunggah bukti bayar</strong>. Setelah itu, hubungi admin. Admin bisa membatalkan booking, dan pengembalian dana dilakukan di luar aplikasi.</div>
+
+<h2 id="s-6-7"><span class="num">6.7</span>Memberi ulasan</h2>
+<p>Setelah tutor menandai booking <span class="badge b-done">Selesai</span>, form ulasan muncul di bagian atas halaman detail booking. Booking yang belum diulas juga muncul di dashboard dan di menu <span class="ui">Ulasan Saya</span>.</p>
+<ol class="steps">
+    <li>Pilih rating 1 sampai 5 bintang. Label di sebelahnya menjelaskan arti tiap bintang.</li>
+    <li>Ceritakan pengalamanmu (maksimal 1.000 karakter). Komentar <strong>wajib diisi untuk rating 1–2 bintang</strong> supaya tutor tahu apa yang perlu diperbaiki.</li>
+    <li>Klik <span class="ui">Kirim ulasan</span>. Ulasan tampil di profil tutor bersama nama dan fotomu.</li>
+</ol>
+<figure class="fig"><img src="img/student-review.jpg" alt="" style="height:80mm;object-fit:cover;object-position:top"><figcaption>Form ulasan pada booking yang sudah selesai.</figcaption></figure>
+<p>Di halaman <span class="ui">Ulasan Saya</span>, kamu bisa melihat booking yang menunggu ulasan serta mengubah (<span class="ui">Ubah</span>) atau menghapus (<span class="ui">Hapus</span>) ulasan yang sudah ditulis.</p>
+<figure class="fig"><img src="img/student-reviews.jpg" alt="" style="height:64mm;object-fit:cover;object-position:top"><figcaption>Halaman Ulasan Saya.</figcaption></figure>
+
+<!-- ============================== BAB 7 ============================== -->
+<h1 class="chapter" id="bab-7"><span class="num">7</span> Panduan Tutor</h1>
+<p class="chapter-intro">Contoh di bab ini memakai akun tutor demo <code>tutor@kaktutor.test</code> (Rani Aulia) dan <code>tutor.baru@kaktutor.test</code> untuk tutor yang baru mendaftar.</p>
+
+<h2 id="s-7-1"><span class="num">7.1</span>Langkah menjadi tutor aktif</h2>
+<p>Tutor yang baru mendaftar melihat empat langkah di dashboard: buat akun, lengkapi profil tutor, tunggu verifikasi admin, lalu buka slot jadwal. Setiap langkah yang selesai dicentang otomatis. Menu <span class="ui">Jadwal Saya</span> baru bisa dipakai setelah profil diverifikasi.</p>
+<figure class="fig"><img src="img/tutor-onboarding.jpg" alt="" style="height:76mm;object-fit:cover;object-position:top"><figcaption>Langkah menjadi tutor aktif di dashboard tutor baru.</figcaption></figure>
+
+<h2 id="s-7-2"><span class="num">7.2</span>Mengisi profil tutor</h2>
+<ol class="steps">
+    <li>Buka <span class="ui">Profil Tutor</span> di menu samping.</li>
+    <li>Isi <strong>judul profil</strong> (satu kalimat tentang caramu mengajar), <strong>jurusan &amp; angkatan</strong>, dan <strong>bio</strong> (50–2.000 karakter: nilai atau pengalamanmu di mata kuliah itu dan caramu mengajar).</li>
+    <li>Pilih <strong>1 sampai 5 mata kuliah</strong> yang benar-benar kamu kuasai.</li>
+    <li>Tentukan <strong>fee per sesi</strong> (Rp15.000–Rp500.000), <strong>durasi per sesi</strong> (1 jam, 1,5 jam, atau 2 jam), dan <strong>cara mengajar</strong> (online, tatap muka, atau keduanya). Untuk tatap muka, isi juga lokasinya.</li>
+    <li>Klik <span class="ui">Kirim untuk Verifikasi</span>. Profilmu masuk antrean peninjauan admin, dan selama menunggu kamu masih bisa memperbaikinya.</li>
+</ol>
+<figure class="fig"><img src="img/tutor-profile-edit.jpg" alt="" style="height:110mm;object-fit:cover;object-position:top"><figcaption>Form profil tutor, dengan tips menulis profil di sisi kanan.</figcaption></figure>
+<table>
+    <thead><tr><th style="width:26%">Status profil</th><th>Artinya</th></tr></thead>
+    <tbody>
+        <tr><td><span class="badge b-warn">Menunggu verifikasi</span></td><td>Admin sedang meninjau profilmu. Profil belum tampil ke murid.</td></tr>
+        <tr><td><span class="badge b-ok">Terverifikasi</span></td><td>Profil tampil di pencarian. Perubahan yang kamu simpan (<span class="ui">Simpan Perubahan</span>) langsung terlihat.</td></tr>
+        <tr><td><span class="badge b-off">Ditolak</span></td><td>Baca catatan admin di bagian atas halaman profil, perbaiki, lalu klik <span class="ui">Kirim Ulang</span>.</td></tr>
+    </tbody>
+</table>
+
+<h2 id="s-7-3"><span class="num">7.3</span>Membuka slot jadwal</h2>
+<ol class="steps">
+    <li>Buka <span class="ui">Jadwal Saya</span>, lalu klik <span class="ui">Tambah Slot</span>.</li>
+    <li>Pilih <strong>tanggal</strong> (paling jauh 60 hari dari hari ini) dan <strong>jam mulai</strong> (kelipatan 15 menit, paling cepat 1 jam dari sekarang). Jam selesai dihitung otomatis dari durasi sesimu.</li>
+    <li>Kalau ingin slot yang sama tiap minggu, pilih jumlah minggu di <strong>Ulangi tiap minggu</strong> (sampai 8 minggu). Biarkan “Tidak, hanya tanggal ini” untuk satu slot saja.</li>
+    <li>Klik <span class="ui">Simpan</span>. Slot yang bentrok dengan slotmu yang lain otomatis dilewati, dan tanggalnya disebutkan di notifikasi.</li>
+</ol>
+<figure class="fig"><img src="img/tutor-schedule-create.jpg" alt="" style="height:62mm;object-fit:cover;object-position:top"><figcaption>Form tambah slot jadwal.</figcaption></figure>
+<p>Halaman <span class="ui">Jadwal Saya</span> menampilkan slot mendatang per tanggal (tab <span class="ui">Mendatang</span>) dan slot yang sudah lewat (tab <span class="ui">Riwayat</span>). Slot berstatus <span class="badge b-ok">Kosong</span> bisa diubah (<i class="bi bi-pencil"></i>) atau dihapus (<i class="bi bi-trash"></i>). Slot yang sudah dibooking terkunci dan menampilkan nama murid serta tautan ke booking-nya.</p>
+<figure class="fig"><img src="img/tutor-schedules.jpg" alt="" style="height:92mm;object-fit:cover;object-position:top"><figcaption>Daftar slot jadwal tutor.</figcaption></figure>
+
+<h2 id="s-7-4"><span class="num">7.4</span>Mengelola booking masuk</h2>
+<p>Booking dari murid muncul di <span class="ui">Booking Masuk</span>. Penanda seperti <em>Perlu link meeting</em> atau <em>Siap ditandai selesai</em> menunjukkan booking yang perlu tindakanmu. Pendapatan dari booking selesai tampil di kanan atas.</p>
+<figure class="fig"><img src="img/tutor-bookings.jpg" alt="" style="height:58mm;object-fit:cover;object-position:top"><figcaption>Halaman Booking Masuk.</figcaption></figure>
+<ol class="steps">
+    <li><strong>Tunggu pembayaran diterima.</strong> Selama status masih menunggu pembayaran atau verifikasi, slot sudah terkunci untuk murid itu, tetapi info sesi belum bisa diisi.</li>
+    <li><strong>Isi info sesi.</strong> Setelah status <span class="badge b-ok">Terkonfirmasi</span>, isi <strong>link meeting</strong> (harus diawali <code>https://</code>, misalnya Google Meet atau Zoom) untuk sesi online, atau <strong>lokasi</strong> yang jelas untuk tatap muka. Klik <span class="ui">Simpan Info Sesi</span>. Murid langsung bisa melihatnya.</li>
+    <li><strong>Tandai selesai.</strong> Setelah sesi terakhir berakhir, klik <span class="ui">Tandai Selesai</span>. Booking berpindah ke tab Selesai dan murid bisa memberi ulasan.</li>
+</ol>
+<figure class="fig"><img src="img/tutor-booking-detail.jpg" alt="" style="height:100mm;object-fit:cover;object-position:top"><figcaption>Detail booking: info sesi untuk murid dan tombol Tandai Selesai.</figcaption></figure>
+
+<h2 id="s-7-5"><span class="num">7.5</span>Dashboard dan ulasan</h2>
+<p>Dashboard tutor merangkum sesi mendatang, jumlah booking selesai, pendapatan (total dan bulan ini), serta rating rata-rata. Di sana juga ada daftar sesi terdekat, pintasan untuk menambah slot, dan ulasan terbaru.</p>
+<figure class="fig"><img src="img/tutor-dashboard.jpg" alt="" style="height:94mm;object-fit:cover;object-position:top"><figcaption>Dashboard tutor terverifikasi.</figcaption></figure>
+<p>Menu <span class="ui">Ulasan Diterima</span> menampilkan ringkasan rating per bintang dan semua ulasan murid. Klik salah satu pilihan bintang untuk menyaring ulasan.</p>
+<figure class="fig"><img src="img/tutor-reviews.jpg" alt="" style="height:92mm;object-fit:cover;object-position:top"><figcaption>Halaman Ulasan Diterima dengan filter rating.</figcaption></figure>
+
+<!-- ============================== BAB 8 ============================== -->
+<h1 class="chapter" id="bab-8"><span class="num">8</span> Panduan Admin</h1>
+<p class="chapter-intro">Contoh di bab ini memakai akun admin demo <code>admin@kaktutor.test</code>.</p>
+
+<h2 id="s-8-1"><span class="num">8.1</span>Dashboard admin</h2>
+<p>Dashboard admin menampilkan:</p>
+<ul class="plain">
+    <li>Pengingat berisi jumlah bukti bayar dan profil tutor yang menunggu dicek, masing-masing dengan tombol pintasan.</li>
+    <li>Angka utama: nilai transaksi, booking bulan ini, booking selesai, dan rating rata-rata seluruh tutor.</li>
+    <li>Grafik pembayaran yang diterima per minggu selama 8 minggu terakhir. Arahkan kursor ke batang untuk melihat angkanya, atau klik <span class="ui">Lihat sebagai tabel</span>.</li>
+    <li>Mata kuliah terpopuler, tutor dengan rating tertinggi, dan pengguna terbaru.</li>
+</ul>
+<figure class="fig"><img src="img/admin-dashboard.jpg" alt="" style="height:96mm;object-fit:cover;object-position:top"><figcaption>Dashboard admin.</figcaption></figure>
+
+<h2 id="s-8-2"><span class="num">8.2</span>Verifikasi tutor</h2>
+<ol class="steps">
+    <li>Buka <span class="ui">Verifikasi Tutor</span>. Tab <span class="ui">Menunggu</span> berisi profil yang perlu ditinjau.</li>
+    <li>Klik <span class="ui">Tinjau</span> pada salah satu tutor.</li>
+    <li>Periksa bio, mata kuliah, fee, dan cara mengajar. Pastikan bio menjelaskan pengalaman di mata kuliah yang dipilih dan fee-nya wajar.</li>
+    <li>Klik <span class="ui">Setujui</span> agar profil tampil ke murid, atau klik <span class="ui">Tolak</span>, tulis catatan perbaikan (10–500 karakter), lalu klik <span class="ui">Kirim Penolakan</span>.</li>
+</ol>
+<figure class="fig"><img src="img/admin-tutors.jpg" alt="" style="height:52mm;object-fit:cover;object-position:top"><figcaption>Daftar tutor yang menunggu verifikasi.</figcaption></figure>
+<figure class="fig"><img src="img/admin-tutor-detail.jpg" alt="" style="height:96mm;object-fit:cover;object-position:top"><figcaption>Halaman tinjau profil tutor.</figcaption></figure>
+<div class="note info"><i class="bi bi-info-circle-fill"></i>Tutor yang sudah terverifikasi bisa dicabut verifikasinya lewat tombol <span class="ui">Cabut verifikasi</span> di halaman yang sama (isi catatan, lalu klik <span class="ui">Cabut Verifikasi</span>). Profilnya berhenti tampil ke murid, tetapi booking yang sudah berjalan tetap bisa diselesaikan.</div>
+
+<h2 id="s-8-3"><span class="num">8.3</span>Verifikasi pembayaran</h2>
+<ol class="steps">
+    <li>Buka <span class="ui">Verifikasi Pembayaran</span>. Tab <span class="ui">Perlu dicek</span> berisi bukti bayar yang baru diunggah murid.</li>
+    <li>Klik <span class="ui">Cek</span>. Bukti bayar tampil di sebelah kiri. Klik <span class="ui">Buka ukuran penuh</span> untuk memperbesar.</li>
+    <li>Cocokkan nominal, nama pengirim, dan tanggal transfer. Label <span class="badge b-ok">Sesuai tagihan</span> berarti nominal yang diisi murid sama dengan total tagihan.</li>
+    <li>Klik <span class="ui">Terima Pembayaran</span>. Booking menjadi terkonfirmasi.</li>
+    <li>Kalau ada yang tidak sesuai, klik <span class="ui">Tolak</span>, tulis alasannya, lalu klik <span class="ui">Ya, Tolak</span>. Booking kembali ke status menunggu pembayaran, dan murid mendapat batas waktu baru untuk mengunggah ulang.</li>
+</ol>
+<figure class="fig"><img src="img/admin-payments.jpg" alt="" style="height:46mm;object-fit:cover;object-position:top"><figcaption>Daftar bukti bayar yang perlu dicek.</figcaption></figure>
+<figure class="fig"><img src="img/admin-payment-detail.jpg" alt="" style="height:90mm;object-fit:cover;object-position:top"><figcaption>Halaman cek pembayaran: bukti bayar, keputusan, data pembayaran, dan data booking.</figcaption></figure>
+<figure class="fig w85"><img src="img/admin-payment-reject.jpg" alt="" style="height:70mm;object-fit:cover;object-position:top"><figcaption>Jendela konfirmasi saat menolak pembayaran.</figcaption></figure>
+
+<h2 id="s-8-4"><span class="num">8.4</span>Memantau dan membatalkan booking</h2>
+<p>Menu <span class="ui">Semua Booking</span> menampilkan seluruh transaksi. Cari berdasarkan kode booking, nama murid, atau nama tutor, dan saring berdasarkan status. Klik <span class="ui">Lihat</span> untuk membuka detailnya.</p>
+<p>Admin bisa membatalkan booking yang masih berjalan (menunggu pembayaran, menunggu verifikasi, atau terkonfirmasi) lewat tombol <span class="ui">Batalkan Booking</span> di halaman detail, dengan menuliskan alasannya. Slot jadwal dilepas. Kalau murid sudah membayar, pengembalian dana dilakukan manual di luar aplikasi.</p>
+<figure class="fig"><img src="img/admin-bookings.jpg" alt="" style="height:88mm;object-fit:cover;object-position:top"><figcaption>Halaman Semua Booking.</figcaption></figure>
+
+<h2 id="s-8-5"><span class="num">8.5</span>Mengelola mata kuliah</h2>
+<ol class="steps">
+    <li>Buka <span class="ui">Mata Kuliah</span>. Daftar menampilkan jumlah tutor dan booking per mata kuliah.</li>
+    <li>Klik <span class="ui">Tambah Mata Kuliah</span>. Isi nama, deskripsi (opsional, maksimal 500 karakter), pilih ikon, dan tentukan status aktif. Klik <span class="ui">Simpan</span>.</li>
+    <li>Untuk mengubah, klik ikon <i class="bi bi-pencil"></i>. Untuk menghapus, klik ikon <i class="bi bi-trash"></i> lalu konfirmasi.</li>
+</ol>
+<figure class="fig"><img src="img/admin-subjects.jpg" alt="" style="height:60mm;object-fit:cover;object-position:top"><figcaption>Daftar mata kuliah.</figcaption></figure>
+<figure class="fig w85"><img src="img/admin-subject-form.jpg" alt="" style="height:86mm;object-fit:cover;object-position:top"><figcaption>Form tambah mata kuliah.</figcaption></figure>
+<div class="note info"><i class="bi bi-info-circle-fill"></i>Mata kuliah yang sudah dipakai di booking tidak bisa dihapus. Nonaktifkan saja: mata kuliah nonaktif tidak bisa dipilih tutor dan tidak tampil ke murid. Tutor yang semua mata kuliahnya nonaktif otomatis disembunyikan dari pencarian sampai memilih mata kuliah lain.</div>
+
+<h2 id="s-8-6"><span class="num">8.6</span>Mengelola pengguna</h2>
+<ol class="steps">
+    <li>Buka <span class="ui">Pengguna</span>. Saring per peran lewat tab <span class="ui">Semua</span>, <span class="ui">Admin</span>, <span class="ui">Tutor</span>, atau <span class="ui">Murid</span>, atau cari berdasarkan nama, email, atau nomor HP.</li>
+    <li>Klik <span class="ui">Tambah Pengguna</span> untuk membuat akun baru. Pilih perannya, dan isi nomor HP kalau perannya tutor.</li>
+    <li>Klik <i class="bi bi-pencil"></i> untuk mengubah data. Kosongkan kolom kata sandi kalau tidak ingin menggantinya. Fitur ini juga bisa dipakai untuk mengatur ulang kata sandi pengguna yang lupa.</li>
+    <li>Klik <i class="bi bi-trash"></i> untuk menghapus pengguna.</li>
+</ol>
+<figure class="fig"><img src="img/admin-users.jpg" alt="" style="height:86mm;object-fit:cover;object-position:top"><figcaption>Daftar pengguna.</figcaption></figure>
+<div class="note warn"><i class="bi bi-exclamation-triangle-fill"></i>Admin tidak bisa menghapus atau mengubah peran akunnya sendiri. Pengguna yang sudah punya riwayat booking juga tidak bisa dihapus supaya data transaksi tetap utuh.</div>
+
+<!-- ============================== BAB 9 ============================== -->
+<h1 class="chapter" id="bab-9"><span class="num">9</span> Referensi Status Booking</h1>
+<p class="chapter-intro">Setiap booking selalu berada di salah satu status berikut.</p>
+<div class="status-flow">
+    <span class="badge b-warn">Menunggu pembayaran</span><i class="bi bi-arrow-right"></i>
+    <span class="badge b-info">Menunggu verifikasi</span><i class="bi bi-arrow-right"></i>
+    <span class="badge b-ok">Terkonfirmasi</span><i class="bi bi-arrow-right"></i>
+    <span class="badge b-done">Selesai</span>
+    <span style="margin-left:4mm;color:var(--muted);font-size:8.5pt">Dari tiga status pertama, booking bisa menjadi</span> <span class="badge b-off">Dibatalkan</span>
+</div>
+<table>
+    <thead><tr><th style="width:22%">Status</th><th style="width:34%">Artinya</th><th>Langkah berikutnya</th></tr></thead>
+    <tbody>
+        <tr><td><span class="badge b-warn">Menunggu pembayaran</span></td><td>Booking dibuat dan slot dikunci untuk murid.</td><td><span class="role r-murid">Murid</span> mengunggah bukti bayar sebelum batas waktu. Kalau lewat, booking batal otomatis. Murid masih bisa membatalkannya sendiri.</td></tr>
+        <tr><td><span class="badge b-info">Menunggu verifikasi</span></td><td>Bukti bayar sudah dikirim.</td><td><span class="role r-admin">Admin</span> menerima pembayaran (lanjut ke Terkonfirmasi) atau menolaknya (kembali ke Menunggu pembayaran dengan batas waktu baru).</td></tr>
+        <tr><td><span class="badge b-ok">Terkonfirmasi</span></td><td>Pembayaran diterima, sesi pasti berjalan.</td><td><span class="role r-tutor">Tutor</span> mengisi link meeting atau lokasi, mengajar, lalu menandai selesai setelah sesi terakhir berakhir.</td></tr>
+        <tr><td><span class="badge b-done">Selesai</span></td><td>Semua sesi sudah berlangsung.</td><td><span class="role r-murid">Murid</span> memberi rating dan ulasan.</td></tr>
+        <tr><td><span class="badge b-off">Dibatalkan</span></td><td>Dibatalkan oleh murid, admin, atau otomatis karena tidak dibayar.</td><td>Slot jadwal sudah dilepas dan bisa dibooking murid lain. Alasan pembatalan tampil di detail booking.</td></tr>
+    </tbody>
+</table>
+
+<!-- ============================== BAB 10 ============================== -->
+<h1 class="chapter" id="bab-10"><span class="num">10</span> Tanya Jawab</h1>
+<div class="qa"><div class="q">Saya lupa kata sandi. Bagaimana cara masuk?</div><div class="a">Hubungi admin. Admin bisa mengatur kata sandi baru lewat menu Pengguna → ubah pengguna (Bab 8.6). Setelah masuk, ganti kata sandimu di Akun Saya.</div></div>
+<div class="qa"><div class="q">Kenapa seorang tutor tidak muncul di pencarian?</div><div class="a">Tutor baru tampil setelah profilnya diverifikasi admin dan masih punya minimal satu mata kuliah aktif. Coba juga hapus filter yang sedang dipakai.</div></div>
+<div class="qa"><div class="q">Slot yang saya pilih tiba-tiba tidak bisa dibooking.</div><div class="a">Slot itu baru saja dibooking murid lain, atau waktunya sudah kurang dari 2 jam sebelum sesi dimulai. Pilih slot lain.</div></div>
+<div class="qa"><div class="q">Booking saya batal sendiri.</div><div class="a">Pembayaran tidak diunggah sampai batas waktunya, jadi sistem membatalkannya dan melepas slotnya. Silakan booking ulang kalau slotnya masih tersedia.</div></div>
+<div class="qa"><div class="q">Bukti bayar saya ditolak. Apa yang harus dilakukan?</div><div class="a">Baca catatan admin di halaman detail booking, perbaiki (misalnya transfer kekurangannya atau unggah foto yang lebih jelas), lalu unggah ulang sebelum batas waktu yang baru.</div></div>
+<div class="qa"><div class="q">Bisakah saya membatalkan booking yang sudah dibayar?</div><div class="a">Tidak dari akun murid. Hubungi admin; admin bisa membatalkan booking dan mengatur pengembalian dana di luar aplikasi.</div></div>
+<div class="qa"><div class="q">Sebagai tutor, kenapa tombol Tandai Selesai tidak bisa dipakai?</div><div class="a">Booking hanya bisa ditandai selesai kalau sudah terkonfirmasi dan sesi terakhirnya sudah berakhir.</div></div>
+<div class="qa"><div class="q">Kenapa slot saya tidak bisa diubah atau dihapus?</div><div class="a">Slot yang sudah dibooking murid atau yang waktunya sudah lewat dikunci supaya jadwal murid tidak berubah tiba-tiba.</div></div>
+<div class="qa"><div class="q">Apakah KakTutor memproses pembayaran sungguhan?</div><div class="a">Tidak. Murid mentransfer langsung, dan admin hanya memverifikasi bukti transfernya. Rekening yang tampil di data demo adalah contoh.</div></div>
+
+<!-- ============================== LAMPIRAN ============================== -->
+<h1 class="chapter" id="lampiran-a"><span class="num">A</span> Pemenuhan Requirement Tugas</h1>
+<p class="chapter-intro">Pemetaan requirement tugas Web Programming ke implementasi di KakTutor.</p>
+<table>
+    <thead><tr><th style="width:27%">Requirement</th><th>Implementasi</th></tr></thead>
+    <tbody>
+        <tr><td>Laravel + MySQL</td><td>Laravel 12 dengan database MySQL/MariaDB (XAMPP). Struktur tabel dibuat lewat migration, dan data demo lewat seeder.</td></tr>
+        <tr><td>Minimal 4 fitur CRUD</td><td>(1) Mata kuliah oleh admin · (2) Pengguna oleh admin · (3) Slot jadwal oleh tutor · (4) Profil tutor beserta mata kuliahnya oleh tutor · (5) Ulasan oleh murid · (6) Booking oleh murid.</td></tr>
+        <tr><td>Minimal 1 fitur transaksi</td><td>Booking multi-sesi dan pembayaran: membuat booking, mengunci slot, mengunggah bukti bayar, verifikasi admin, konfirmasi, selesai, atau batal. Dijalankan dalam <em>database transaction</em> dengan penguncian baris (<code>lockForUpdate</code>) supaya satu slot tidak bisa dibooking dua orang.</td></tr>
+        <tr><td>Autentikasi &amp; otorisasi lewat middleware</td><td>Register, login, dan logout dibuat sendiri. Middleware <code>auth</code>, <code>guest</code>, <code>role:admin|tutor|student</code>, dan <code>tutor.approved</code>, ditambah Policy untuk kepemilikan data (booking, pembayaran, slot, ulasan).</td></tr>
+        <tr><td>Validasi di setiap form</td><td>Form Request untuk setiap form (15 kelas), pesan error di bawah tiap kolom, dan isian lama tetap terisi.</td></tr>
+        <tr><td>Notifikasi sukses / gagal</td><td>Flash message dari session, ditampilkan sebagai toast Bootstrap (berhasil, gagal, perhatian, info), plus ringkasan error validasi.</td></tr>
+        <tr><td>Responsif &amp; mobile-friendly</td><td>Bootstrap 5.0.2: navbar collapse, menu dashboard offcanvas, tabel yang bisa digeser, dan filter yang bisa dilipat. Sudah dicek di lebar layar 375&nbsp;px.</td></tr>
+        <tr><td>Minimal 2 bahasa</td><td>Bahasa Indonesia dan English lewat Laravel Localization (<code>lang/id</code> dan <code>lang/en</code>, termasuk pesan validasi), middleware <code>SetLocale</code>, dan tombol ganti bahasa di navbar.</td></tr>
+        <tr><td>Tanpa Livewire &amp; Filament</td><td>Murni Blade, Controller, dan sedikit JavaScript biasa.</td></tr>
+        <tr><td>Evaluasi dengan pengguna</td><td>Uji coba dengan calon murid dan tutor memakai skenario tugas dan kuesioner System Usability Scale (SUS). Hasil dan perbaikannya dicatat di laporan evaluasi terpisah.</td></tr>
+        <tr><td>Dokumentasi PDF</td><td>Dokumen ini.</td></tr>
+    </tbody>
+</table>
+
+</body>
+</html>
