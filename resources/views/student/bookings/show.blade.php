@@ -170,7 +170,7 @@
                                 $method = PaymentMethod::from($account['method']);
                             @endphp
                             <li class="pay-account">
-                                <i class="bi bi-{{ $method->icon() }} pay-account-icon" aria-hidden="true"></i>
+                                <i class="bi bi-{{ $method->icon() }} pay-account-icon {{ tone($method->value) }}" aria-hidden="true"></i>
                                 <div class="min-w-0">
                                     <div class="small text-muted">{{ $account['provider'] }}</div>
                                     <div class="fw-bold font-monospace">{{ $account['number'] }}</div>

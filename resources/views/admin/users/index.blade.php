@@ -63,7 +63,7 @@
 
         @if ($users->isEmpty())
             <div class="empty-state">
-                <span class="empty-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+                <span class="empty-icon tone-blue"><i class="bi bi-people" aria-hidden="true"></i></span>
                 @if ($isFiltered)
                     <h2 class="h6 mb-1">{{ __('users.empty_filtered.title') }}</h2>
                     <p class="text-muted small mb-3">{{ __('users.empty_filtered.text') }}</p>

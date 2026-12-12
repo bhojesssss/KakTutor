@@ -4,6 +4,12 @@
 
 @section('content')
     <section class="browse-hero">
+        <div class="shapes" aria-hidden="true">
+            <span class="shape shape-circle tone-blue shape-a"></span>
+            <span class="shape shape-pill tone-yellow shape-b"></span>
+            <span class="shape shape-circle tone-red shape-c"></span>
+            <span class="shape shape-quarter tone-green shape-d"></span>
+        </div>
         <div class="container-xxl">
             <h1 class="browse-title">{{ __('browse.title') }}</h1>
             <p class="text-muted mb-0">{{ __('browse.subtitle') }}</p>
@@ -97,7 +103,7 @@
 
                 @if ($tutors->isEmpty())
                     <div class="card-kt empty-state">
-                        <span class="empty-icon"><i class="bi bi-search" aria-hidden="true"></i></span>
+                        <span class="empty-icon tone-blue"><i class="bi bi-search" aria-hidden="true"></i></span>
                         <h2 class="h6 mb-1">{{ __('browse.empty.title') }}</h2>
                         <p class="text-muted small mb-3">{{ __('browse.empty.text') }}</p>
                         <a href="{{ route('tutors.index') }}" class="btn btn-light btn-sm">{{ __('browse.filters.reset') }}</a>

@@ -30,7 +30,12 @@
             </div>
         </div>
         <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 border-top mt-4 pt-4 small text-muted">
-            <span>&copy; {{ now()->year }} {{ config('app.name') }}</span>
+            <span class="d-inline-flex align-items-center gap-2">
+                <span class="footer-dots" aria-hidden="true">
+                    <span class="tone-blue"></span><span class="tone-red"></span><span class="tone-yellow"></span><span class="tone-green"></span>
+                </span>
+                &copy; {{ now()->year }} {{ config('app.name') }}
+            </span>
             <span>{{ __('app.footer.project') }}</span>
         </div>
     </div>

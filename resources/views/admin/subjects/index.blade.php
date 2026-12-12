@@ -42,7 +42,7 @@
 
         @if ($subjects->isEmpty())
             <div class="empty-state">
-                <span class="empty-icon"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></span>
+                <span class="empty-icon tone-yellow"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></span>
                 @if ($isFiltered)
                     <h2 class="h6 mb-1">{{ __('subjects.empty_filtered.title') }}</h2>
                     <p class="text-muted small mb-3">{{ __('subjects.empty_filtered.text') }}</p>
@@ -71,7 +71,7 @@
                             <tr>
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
-                                        <span class="subject-icon @unless ($subject->is_active) is-inactive @endunless" aria-hidden="true">
+                                        <span class="subject-icon {{ tone($subject->id) }} @unless ($subject->is_active) is-inactive @endunless" aria-hidden="true">
                                             <i class="bi bi-{{ $subject->icon }}"></i>
                                         </span>
                                         <div class="min-w-0">

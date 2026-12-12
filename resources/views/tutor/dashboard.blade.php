@@ -34,17 +34,17 @@
     @if ($stats)
         <div class="row g-3 mb-4">
             <div class="col-6 col-xl-3">
-                <x-stat-card icon="person-video3" :value="$stats['upcoming_sessions']" :label="__('dashboard.tutor.stats.upcoming_sessions')" />
+                <x-stat-card icon="person-video3" tone="blue" :value="$stats['upcoming_sessions']" :label="__('dashboard.tutor.stats.upcoming_sessions')" />
             </div>
             <div class="col-6 col-xl-3">
-                <x-stat-card icon="check2-circle" :value="$stats['completed']" :label="__('dashboard.tutor.stats.completed')" />
+                <x-stat-card icon="check2-circle" tone="purple" :value="$stats['completed']" :label="__('dashboard.tutor.stats.completed')" />
             </div>
             <div class="col-6 col-xl-3">
-                <x-stat-card icon="cash-stack" :value="rupiah_compact($stats['earnings'])" :label="__('dashboard.tutor.stats.earnings')"
+                <x-stat-card icon="cash-stack" tone="green" :value="rupiah_compact($stats['earnings'])" :label="__('dashboard.tutor.stats.earnings')"
                              :sub="__('dashboard.tutor.stats.earnings_sub', ['amount' => rupiah_compact($stats['earnings_month'])])" />
             </div>
             <div class="col-6 col-xl-3">
-                <x-stat-card icon="star" :value="$stats['rating'] ?? __('dashboard.tutor.no_rating')" :label="__('dashboard.tutor.stats.rating')"
+                <x-stat-card icon="star" tone="yellow" :value="$stats['rating'] ?? __('dashboard.tutor.no_rating')" :label="__('dashboard.tutor.stats.rating')"
                              :sub="trans_choice('dashboard.admin.kpi.rating_sub', $stats['reviews'], ['count' => $stats['reviews']])" />
             </div>
         </div>
@@ -118,9 +118,9 @@
                     </div>
                     @forelse ($upcoming as $slot)
                         <div class="slot-row position-relative">
-                            <div class="text-center flex-shrink-0" style="width: 3.25rem;">
-                                <div class="small text-muted text-uppercase">{{ $slot->date->translatedFormat('D') }}</div>
-                                <div class="h5 mb-0">{{ $slot->date->format('d') }}</div>
+                            <div class="date-badge {{ tone($slot->date->day) }} flex-shrink-0">
+                                <span class="date-badge-month">{{ $slot->date->translatedFormat('D') }}</span>
+                                <span class="date-badge-day">{{ $slot->date->format('d') }}</span>
                             </div>
                             <div class="flex-grow-1 min-w-0">
                                 <a href="{{ route('tutor.bookings.show', $slot->booking) }}" class="fw-semibold text-reset text-decoration-none stretched-link">{{ $slot->timeRange() }} · {{ $slot->booking->subject->name }}</a>
@@ -130,7 +130,7 @@
                         </div>
                     @empty
                         <div class="empty-state pt-2">
-                            <span class="empty-icon"><i class="bi bi-calendar-heart" aria-hidden="true"></i></span>
+                            <span class="empty-icon tone-red"><i class="bi bi-calendar-heart" aria-hidden="true"></i></span>
                             <p class="text-muted small mb-0">{{ __('dashboard.tutor.upcoming_empty') }}</p>
                         </div>
                     @endforelse

@@ -7,6 +7,8 @@ return [
     'hero' => [
         'eyebrow' => 'Peer tutoring for university students',
         'title' => 'Stuck on a course? Study with a senior student who has already mastered it.',
+        // Words in the title that get a coloured label (must match the 'title' text exactly).
+        'highlights' => ['course', 'senior student', 'mastered'],
         'subtitle' => 'Find a tutor for your course, check their fee and open slots, then book several sessions at once.',
         'cta_primary' => 'Start Learning',
         'cta_dashboard' => 'Open Dashboard',

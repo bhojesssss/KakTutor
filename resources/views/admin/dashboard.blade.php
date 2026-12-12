@@ -36,18 +36,18 @@
     @endphp
     <div class="row g-3 mb-4">
         <div class="col-6 col-xl-3">
-            <x-stat-card icon="cash-stack" :value="rupiah_compact($stats['revenue'])" :label="__('dashboard.admin.kpi.revenue')"
+            <x-stat-card icon="cash-stack" tone="green" :value="rupiah_compact($stats['revenue'])" :label="__('dashboard.admin.kpi.revenue')"
                          :sub="__('dashboard.admin.kpi.revenue_sub', ['amount' => rupiah_compact($stats['revenue_month'])])" />
         </div>
         <div class="col-6 col-xl-3">
-            <x-stat-card icon="journal-plus" :value="$stats['bookings_month']" :label="__('dashboard.admin.kpi.bookings_month')"
+            <x-stat-card icon="journal-plus" tone="blue" :value="$stats['bookings_month']" :label="__('dashboard.admin.kpi.bookings_month')"
                          :sub="__('dashboard.admin.kpi.active_sub', ['count' => $stats['active']])" />
         </div>
         <div class="col-6 col-xl-3">
-            <x-stat-card icon="check2-circle" :value="$stats['completed']" :label="__('dashboard.admin.kpi.completed')" />
+            <x-stat-card icon="check2-circle" tone="purple" :value="$stats['completed']" :label="__('dashboard.admin.kpi.completed')" />
         </div>
         <div class="col-6 col-xl-3">
-            <x-stat-card icon="star" :value="$rating" :label="__('dashboard.admin.kpi.rating')"
+            <x-stat-card icon="star" tone="yellow" :value="$rating" :label="__('dashboard.admin.kpi.rating')"
                          :sub="trans_choice('dashboard.admin.kpi.rating_sub', $stats['reviews'], ['count' => $stats['reviews']])" />
         </div>
     </div>
@@ -124,7 +124,7 @@
                         <thead>
                             <tr>
                                 <th scope="col">{{ __('dashboard.admin.table.name') }}</th>
-                                <th scope="col" class="d-none d-md-table-cell">{{ __('dashboard.admin.table.email') }}</th>
+                                <th scope="col" class="d-none d-xxl-table-cell">{{ __('dashboard.admin.table.email') }}</th>
                                 <th scope="col">{{ __('dashboard.admin.table.role') }}</th>
                                 <th scope="col" class="d-none d-sm-table-cell">{{ __('dashboard.admin.table.joined') }}</th>
                             </tr>
@@ -141,13 +141,13 @@
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="d-none d-md-table-cell text-muted">{{ $user->email }}</td>
+                                    <td class="d-none d-xxl-table-cell text-muted">{{ $user->email }}</td>
                                     <td>
                                         <span class="badge {{ $user->isAdmin() ? 'badge-soft-accent' : ($user->isTutor() ? 'badge-soft' : 'badge-soft-muted') }}">
                                             {{ $user->role->label() }}
                                         </span>
                                     </td>
-                                    <td class="d-none d-sm-table-cell text-muted small">{{ $user->created_at->diffForHumans() }}</td>
+                                    <td class="d-none d-sm-table-cell text-muted small text-nowrap">{{ $user->created_at->diffForHumans() }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

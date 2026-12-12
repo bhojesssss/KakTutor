@@ -7,6 +7,8 @@ return [
     'hero' => [
         'eyebrow' => 'Peer tutoring untuk mahasiswa',
         'title' => 'Susah di satu matkul? Belajar bareng kakak tingkat yang sudah menguasainya.',
+        // Kata/frasa di judul yang diberi label warna (harus persis sama dengan teks di 'title').
+        'highlights' => ['matkul', 'kakak tingkat', 'menguasainya'],
         'subtitle' => 'Cari tutor sesuai mata kuliah, lihat fee dan jadwal kosongnya, lalu booking beberapa sesi sekaligus.',
         'cta_primary' => 'Mulai Belajar',
         'cta_dashboard' => 'Buka Dashboard',

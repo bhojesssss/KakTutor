@@ -33,7 +33,7 @@
                 </div>
                 @if ($payment->isPdf())
                     <div class="empty-state py-4">
-                        <span class="empty-icon"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i></span>
+                        <span class="empty-icon tone-red"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i></span>
                         <p class="small text-muted mb-0">{{ __('payments.show.pdf_proof') }}</p>
                     </div>
                 @else

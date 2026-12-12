@@ -38,7 +38,7 @@
 
         @if ($reviews->isEmpty())
             <div class="empty-state">
-                <span class="empty-icon"><i class="bi bi-chat-square-heart" aria-hidden="true"></i></span>
+                <span class="empty-icon tone-yellow"><i class="bi bi-chat-square-heart" aria-hidden="true"></i></span>
                 <h3 class="h6 mb-1">{{ $rating ? __('reviews.tutor.empty_filtered') : __('reviews.tutor.empty') }}</h3>
                 @unless ($rating)
                     <p class="text-muted small mb-0">{{ __('reviews.tutor.empty_text') }}</p>

@@ -15,12 +15,19 @@
 </head>
 <body>
     <main class="error-wrap">
-        <div style="max-width: 30rem;">
+        <div class="shapes" aria-hidden="true">
+            <span class="shape shape-circle shape-soft tone-blue shape-a"></span>
+            <span class="shape shape-pill tone-yellow shape-b"></span>
+            <span class="shape shape-quarter shape-soft tone-green shape-c"></span>
+            <span class="shape shape-circle tone-red shape-d"></span>
+        </div>
+        <div class="error-body" style="max-width: 30rem;">
             <a class="d-inline-flex align-items-center gap-2 fw-extrabold text-dark text-decoration-none mb-4" href="{{ url('/') }}">
                 <span class="brand-mark" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>
                 {{ config('app.name') }}
             </a>
-            <div class="error-code mb-2">{{ $code }}</div>
+            <div class="error-code mb-3" aria-hidden="true">@foreach (str_split((string) $code) as $digit)<span>{{ $digit }}</span>@endforeach</div>
+            <span class="visually-hidden">{{ $code }}</span>
             <h1 class="h3 mb-2">{{ __('app.errors.title.'.$code) }}</h1>
             @php
                 // Pesan khusus dari abort(403, '...') ditampilkan kalau ada,

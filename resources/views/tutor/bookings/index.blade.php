@@ -35,7 +35,7 @@
 
         @if ($bookings->isEmpty())
             <div class="empty-state">
-                <span class="empty-icon"><i class="bi bi-inbox" aria-hidden="true"></i></span>
+                <span class="empty-icon tone-blue"><i class="bi bi-inbox" aria-hidden="true"></i></span>
                 <h2 class="h6 mb-1">{{ __('bookings.tutor.empty.'.$tab.'.title') }}</h2>
                 <p class="text-muted small mb-3 mx-auto" style="max-width: 24rem;">{{ __('bookings.tutor.empty.'.$tab.'.text') }}</p>
                 @if (in_array($tab, ['active', 'all'], true))

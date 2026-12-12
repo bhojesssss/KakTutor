@@ -181,6 +181,8 @@ dibayar dalam 24 jam (scheduler), halaman feedback in-app untuk evaluasi.
 - **Instrumen:** Google Form berisi System Usability Scale (SUS, 10 pertanyaan, skor 0–100) + pertanyaan terbuka (apa yang
   membingungkan, fitur yang kurang).
 - **Output:** rata-rata skor SUS, rangkuman feedback, dan daftar perbaikan yang dilakukan setelah uji coba.
+- **Kit uji coba:** dokumen "Kit evaluasi pengguna KakTutor" (Claude Docs) berisi persiapan, skenario tugas, lembar
+  observasi, kuesioner SUS, rumus skor Google Sheets, dan template laporan evaluasi.
 
 ---
 

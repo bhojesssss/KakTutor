@@ -6,13 +6,19 @@
 @section('content')
     @php
         $roleOptions = [
-            'student' => ['icon' => 'mortarboard', 'title' => __('auth.register.role_student'), 'desc' => __('auth.register.role_student_desc')],
-            'tutor' => ['icon' => 'person-video3', 'title' => __('auth.register.role_tutor'), 'desc' => __('auth.register.role_tutor_desc')],
+            'student' => ['tone' => 'blue', 'icon' => 'mortarboard', 'title' => __('auth.register.role_student')],
+            'tutor' => ['tone' => 'green', 'icon' => 'person-video3', 'title' => __('auth.register.role_tutor')],
         ];
         $currentRole = old('role', $selectedRole);
     @endphp
 
     <div class="auth-wrap">
+        <div class="shapes" aria-hidden="true">
+            <span class="shape shape-circle shape-soft tone-blue shape-a"></span>
+            <span class="shape shape-pill tone-yellow shape-b"></span>
+            <span class="shape shape-quarter shape-soft tone-green shape-c"></span>
+            <span class="shape shape-circle tone-red shape-d"></span>
+        </div>
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-10">
@@ -21,8 +27,14 @@
                             {{-- Panel info (hanya desktop) --}}
                             <div class="col-lg-5 d-none d-lg-flex">
                                 <div class="auth-side d-flex flex-column justify-content-between w-100">
+                                    <div class="shapes" aria-hidden="true">
+                                        <span class="shape shape-circle tone-yellow shape-y"></span>
+                                        <span class="shape shape-pill tone-green shape-g"></span>
+                                        <span class="shape shape-circle tone-red shape-r"></span>
+                                        <span class="shape shape-ring shape-w"></span>
+                                    </div>
                                     <div>
-                                        <span class="brand-mark bg-white text-primary mb-4" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>
+                                        <span class="brand-mark mb-4" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>
                                         <h2 class="mb-4">{{ __('auth.register.side_title') }}</h2>
                                         <ul class="list-unstyled d-grid gap-3 mb-0">
                                             @foreach (__('auth.register.side_points') as $point)
@@ -50,10 +62,9 @@
                                                         <input type="radio" class="btn-check @error('role') is-invalid @enderror"
                                                                name="role" id="role-{{ $value }}" value="{{ $value }}"
                                                                autocomplete="off" @checked($currentRole === $value)>
-                                                        <label class="role-option" for="role-{{ $value }}">
+                                                        <label class="role-option tone-{{ $option['tone'] }}" for="role-{{ $value }}">
                                                             <i class="bi bi-{{ $option['icon'] }}" aria-hidden="true"></i>
                                                             <span class="fw-bold">{{ $option['title'] }}</span>
-                                                            <span class="small text-muted">{{ $option['desc'] }}</span>
                                                         </label>
                                                     </div>
                                                 @endforeach
@@ -71,8 +82,7 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <x-form.input name="phone" type="tel" :label="__('auth.register.phone')"
-                                                              autocomplete="tel" inputmode="tel" placeholder="08xxxxxxxxxx"
-                                                              :hint="__('auth.register.phone_hint')" />
+                                                              autocomplete="tel" inputmode="tel" placeholder="08xxxxxxxxxx" />
                                             </div>
                                         </div>
 

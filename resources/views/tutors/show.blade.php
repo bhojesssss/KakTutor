@@ -17,9 +17,15 @@
         <div class="row g-4">
             {{-- Profil tutor --}}
             <div class="col-lg-7">
-                <section class="card-kt p-4 mb-4" aria-labelledby="tutor-name">
-                    <div class="d-flex flex-column flex-sm-row gap-3 align-items-sm-center mb-3">
-                        <x-avatar :user="$user" :size="80" />
+                <section class="card-kt profile-card {{ tone($user->id) }} mb-4" aria-labelledby="tutor-name">
+                    <div class="profile-cover" aria-hidden="true">
+                        <span class="shape shape-circle cv-1"></span>
+                        <span class="shape shape-pill cv-2"></span>
+                        <span class="shape shape-circle cv-3"></span>
+                    </div>
+                    <div class="profile-body">
+                    <div class="profile-head d-flex flex-column flex-sm-row gap-3 align-items-sm-end mb-3">
+                        <x-avatar :user="$user" :size="88" />
                         <div class="min-w-0">
                             <div class="d-flex flex-wrap align-items-center gap-2">
                                 <h1 class="h3 mb-0" id="tutor-name">{{ $user->name }}</h1>
@@ -42,6 +48,7 @@
 
                     <h2 class="h6 section-label mt-4">{{ __('browse.show.about') }}</h2>
                     <p class="bio-text mb-0">{{ $tutor->bio }}</p>
+                    </div>
                 </section>
 
                 <section class="card-kt p-4 mb-4" aria-labelledby="sec-details">
@@ -63,7 +70,7 @@
                         <h3 class="h6 section-label">{{ __('browse.show.subjects') }}</h3>
                         <div class="d-flex flex-wrap gap-2">
                             @foreach ($tutor->subjects as $item)
-                                <a href="{{ route('tutors.index', ['subject' => $item->slug]) }}" class="subject-pill">
+                                <a href="{{ route('tutors.index', ['subject' => $item->slug]) }}" class="subject-pill {{ tone($item->id) }}">
                                     <i class="bi bi-{{ $item->icon }}" aria-hidden="true"></i> {{ $item->name }}
                                 </a>
                             @endforeach
@@ -120,7 +127,7 @@
 
                     @if ($slotDays->isEmpty())
                         <div class="empty-state px-0 py-4">
-                            <span class="empty-icon"><i class="bi bi-calendar-x" aria-hidden="true"></i></span>
+                            <span class="empty-icon tone-red"><i class="bi bi-calendar-x" aria-hidden="true"></i></span>
                             <h3 class="h6 mb-1">{{ __('browse.booking.no_slots_title') }}</h3>
                             <p class="text-muted small mb-0">{{ __('browse.booking.no_slots_text', ['days' => \App\Http\Controllers\TutorBrowseController::SLOT_WINDOW_DAYS]) }}</p>
                         </div>

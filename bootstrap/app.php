@@ -18,6 +18,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Di hosting seperti Railway, HTTPS diterima oleh proxy lalu diteruskan ke app lewat HTTP.
+        // Percayai header X-Forwarded-* dari proxy supaya asset() & url() tetap memakai https://
+        // (tanpa ini CSS/JS diblokir browser sebagai mixed content).
+        $middleware->trustProxies(at: '*');
+
         // Bahasa diatur di setiap request web.
         $middleware->web(append: [
             SetLocale::class,

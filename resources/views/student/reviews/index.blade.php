@@ -40,7 +40,7 @@
 
         @if ($reviews->isEmpty())
             <div class="empty-state">
-                <span class="empty-icon"><i class="bi bi-chat-heart" aria-hidden="true"></i></span>
+                <span class="empty-icon tone-yellow"><i class="bi bi-chat-heart" aria-hidden="true"></i></span>
                 <h3 class="h6 mb-1">{{ __('reviews.empty.title') }}</h3>
                 <p class="text-muted small mb-0 mx-auto" style="max-width: 26rem;">{{ __('reviews.empty.text') }}</p>
             </div>

@@ -58,7 +58,7 @@
                 @include('partials.empty-search', ['search' => $search, 'resetUrl' => route('admin.tutors.index', ['status' => $current])])
             @else
                 <div class="empty-state">
-                    <span class="empty-icon"><i class="bi bi-{{ $emptyKey === 'pending' ? 'check2-all' : 'person-video3' }}" aria-hidden="true"></i></span>
+                    <span class="empty-icon tone-green"><i class="bi bi-{{ $emptyKey === 'pending' ? 'check2-all' : 'person-video3' }}" aria-hidden="true"></i></span>
                     <h2 class="h6 mb-1">{{ __('tutors.empty.'.$emptyKey.'.title') }}</h2>
                     <p class="text-muted small mb-0">{{ __('tutors.empty.'.$emptyKey.'.text') }}</p>
                 </div>

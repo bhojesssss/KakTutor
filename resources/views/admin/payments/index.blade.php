@@ -52,7 +52,7 @@
                 @include('partials.empty-search', ['search' => $search, 'resetUrl' => route('admin.payments.index', ['status' => $tab])])
             @else
                 <div class="empty-state">
-                    <span class="empty-icon"><i class="bi bi-{{ $emptyKey === 'pending' ? 'check2-all' : 'receipt' }}" aria-hidden="true"></i></span>
+                    <span class="empty-icon tone-green"><i class="bi bi-{{ $emptyKey === 'pending' ? 'check2-all' : 'receipt' }}" aria-hidden="true"></i></span>
                     <h2 class="h6 mb-1">{{ __('payments.empty.'.$emptyKey) }}</h2>
                     <p class="text-muted small mb-0">{{ __('payments.empty.text') }}</p>
                 </div>

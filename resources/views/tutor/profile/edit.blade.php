@@ -110,7 +110,7 @@
                                 <div class="col-sm-4">
                                     <input type="radio" class="btn-check" name="teaching_mode" id="mode-{{ $mode->value }}"
                                            value="{{ $mode->value }}" autocomplete="off" @checked($currentMode === $mode->value)>
-                                    <label class="choice-option @error('teaching_mode') is-invalid @enderror" for="mode-{{ $mode->value }}">
+                                    <label class="choice-option {{ ['tone-blue', 'tone-green', 'tone-yellow'][$loop->index % 3] }} @error('teaching_mode') is-invalid @enderror" for="mode-{{ $mode->value }}">
                                         <i class="bi bi-{{ $mode->icon() }}" aria-hidden="true"></i>
                                         <span class="fw-semibold">{{ $mode->label() }}</span>
                                         <span class="small text-muted">{{ __('tutor_profile.modes.'.$mode->value) }}</span>

@@ -13,17 +13,17 @@
 @section('dashboard')
     @php
         $statCards = [
-            ['key' => 'open', 'icon' => 'calendar-check'],
-            ['key' => 'booked', 'icon' => 'person-check'],
-            ['key' => 'this_week', 'icon' => 'lightning-charge'],
+            ['key' => 'open', 'icon' => 'calendar-check', 'tone' => 'green'],
+            ['key' => 'booked', 'icon' => 'person-check', 'tone' => 'blue'],
+            ['key' => 'this_week', 'icon' => 'lightning-charge', 'tone' => 'yellow'],
         ];
     @endphp
 
     <div class="row g-3 mb-4">
         @foreach ($statCards as $card)
             <div class="col-4">
-                <div class="card-kt stat-card d-flex align-items-center gap-3">
-                    <span class="feature-icon flex-shrink-0 d-none d-md-grid" style="width: 44px; height: 44px; font-size: 1.15rem;">
+                <div class="card-kt stat-card tone-{{ $card['tone'] }} d-flex align-items-center gap-3">
+                    <span class="stat-icon flex-shrink-0 d-none d-md-grid">
                         <i class="bi bi-{{ $card['icon'] }}" aria-hidden="true"></i>
                     </span>
                     <div>
@@ -57,7 +57,7 @@
 
         @if ($days->isEmpty())
             <div class="empty-state">
-                <span class="empty-icon"><i class="bi bi-calendar-week" aria-hidden="true"></i></span>
+                <span class="empty-icon tone-green"><i class="bi bi-calendar-week" aria-hidden="true"></i></span>
                 <h2 class="h6 mb-1">{{ __('schedules.empty.'.$tab.'.title') }}</h2>
                 <p class="text-muted small mb-3">{{ __('schedules.empty.'.$tab.'.text') }}</p>
                 @if ($tab === 'upcoming')

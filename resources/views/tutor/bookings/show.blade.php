@@ -130,7 +130,7 @@
                     @csrf
                     @method('PATCH')
                     <div class="modal-body p-4">
-                        <span class="feature-icon mb-3" aria-hidden="true"><i class="bi bi-check2-all"></i></span>
+                        <span class="feature-icon tone-green mb-3" aria-hidden="true"><i class="bi bi-check2-all"></i></span>
                         <h2 class="h5" id="completeModalTitle">{{ __('bookings.tutor.complete_title') }}</h2>
                         <p class="text-muted mb-0">{{ __('bookings.tutor.complete_text') }}</p>
                     </div>

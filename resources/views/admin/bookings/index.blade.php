@@ -38,7 +38,7 @@
             @include('partials.empty-search', ['search' => $search, 'resetUrl' => route('admin.bookings.index')])
         @elseif ($bookings->isEmpty())
             <div class="empty-state">
-                <span class="empty-icon"><i class="bi bi-journal-x" aria-hidden="true"></i></span>
+                <span class="empty-icon tone-blue"><i class="bi bi-journal-x" aria-hidden="true"></i></span>
                 <h2 class="h6 mb-0">{{ __('bookings.admin.empty') }}</h2>
             </div>
         @else

@@ -11,7 +11,7 @@
         @method($method)
     @endif
 
-    <h2 class="h6 text-muted text-uppercase small fw-bold mb-3">{{ __('users.fields.section_account') }}</h2>
+    <h2 class="section-label">{{ __('users.fields.section_account') }}</h2>
 
     <x-form.input name="name" :label="__('users.fields.name')" :value="$user->name" autocomplete="off" />
 
@@ -28,7 +28,7 @@
     <x-form.select name="role" :label="__('users.fields.role')" :options="$roleOptions" :value="$user->role?->value"
                    :hint="$isSelf ? __('users.fields.role_self_hint') : null" :disabled="$isSelf" />
 
-    <h2 class="h6 text-muted text-uppercase small fw-bold mt-4 mb-3">{{ __('users.fields.section_security') }}</h2>
+    <h2 class="section-label mt-4">{{ __('users.fields.section_security') }}</h2>
 
     <div class="row">
         <div class="col-md-6">

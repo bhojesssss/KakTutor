@@ -30,7 +30,7 @@
 
         @if ($bookings->isEmpty())
             <div class="empty-state">
-                <span class="empty-icon"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></span>
+                <span class="empty-icon tone-blue"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></span>
                 <h2 class="h6 mb-1">{{ __('bookings.empty.'.$tab.'.title') }}</h2>
                 <p class="text-muted small mb-3 mx-auto" style="max-width: 24rem;">{{ __('bookings.empty.'.$tab.'.text') }}</p>
                 @if (in_array($tab, ['active', 'all'], true))
@@ -45,7 +45,7 @@
                         $first = $booking->schedules->first();
                     @endphp
                     <li class="booking-row">
-                        <span class="subject-icon flex-shrink-0 d-none d-sm-grid" aria-hidden="true">
+                        <span class="subject-icon {{ tone($booking->subject_id) }} flex-shrink-0 d-none d-sm-grid" aria-hidden="true">
                             <i class="bi bi-{{ $booking->subject->icon }}"></i>
                         </span>
                         <div class="min-w-0 flex-grow-1">

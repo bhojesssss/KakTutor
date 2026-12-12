@@ -64,3 +64,17 @@ if (! function_exists('rupiah_compact')) {
         return $prefix ? rupiah($amount) : number_format($amount, 0, '', $en ? ',' : '.');
     }
 }
+
+if (! function_exists('tone')) {
+    /**
+     * Kelas warna (tone-blue/red/yellow/green) yang stabil untuk satu data,
+     * mis. avatar user atau ikon mata kuliah: tone($user->id) selalu memberi warna yang sama.
+     */
+    function tone(int|string|null $seed): string
+    {
+        $tones = ['blue', 'red', 'yellow', 'green'];
+        $index = is_numeric($seed) ? (int) $seed : crc32((string) $seed);
+
+        return 'tone-'.$tones[abs($index) % count($tones)];
+    }
+}
